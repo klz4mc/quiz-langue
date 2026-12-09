@@ -582,6 +582,35 @@ html.max .nav button{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 .vibe{text-align:center;margin:28px 0 8px;font-size:11px;letter-spacing:.25em;text-transform:uppercase;opacity:.6;user-select:none;display:block!important;visibility:visible!important;position:relative;z-index:1}
 .vibe a{color:inherit;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:10px 6px;pointer-events:auto!important;visibility:visible!important}
 @media print{.vibe{display:none!important}}
+/* ===== v4.7 : Poser une question ===== */
+.qa-sug{display:flex;flex-wrap:wrap;gap:8px}
+.qa-sug button{font-size:14px;padding:6px 12px;border-radius:999px;min-height:0}
+.qa .qa-q{font-weight:600;margin:0 0 8px;color:var(--mute);font-size:14px}
+.qa .qa-a{display:flex;flex-direction:column;gap:10px;line-height:1.5}
+.qa .qa-a p,.qa .qa-a ul,.qa .qa-a ol{margin:0}
+.qa .qa-a ul,.qa .qa-a ol{padding-left:22px}
+.qa .qa-a h4{margin:6px 0 0;font:600 16px var(--ft)}
+.qa .qa-a code{font-size:.92em;padding:1px 5px;border-radius:6px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.qa-ex{border-left:4px solid var(--acc);padding:6px 12px;border-radius:0 10px 10px 0;background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.qa-tw{overflow-x:auto}
+.qa-t{border-collapse:collapse;min-width:60%;font-size:15px}
+.qa-t th,.qa-t td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.qa-t th{background:color-mix(in srgb,var(--head) 14%,transparent)}
+.qa-boxes{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}
+.qa-bx{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:color-mix(in srgb,var(--ink) 4%,var(--bg));min-width:56px}
+.qa-bx span{font-weight:600}.qa-bx small{font-size:12px;color:var(--mute);text-align:center}
+.qa-bx.hl{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--bg))}
+.qa-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.qa-flow .st{padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:color-mix(in srgb,var(--ink) 4%,var(--bg))}
+.qa-flow .st:last-child{border-color:var(--acc);font-weight:600}
+.qa-flow .ar{color:var(--acc);font-weight:700}
+.qa-tl{display:flex;flex-wrap:wrap;position:relative;gap:10px 0;padding-top:14px}
+.qa-tl .pt{flex:1 1 120px;position:relative;padding:12px 8px 0;border-top:3px solid var(--acc);text-align:center}
+.qa-tl .pt::before{content:"";position:absolute;top:-9px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--acc)}
+.qa-tl .pt b{display:block;font-size:13px;color:var(--mute)}
+.qa-pre{white-space:pre-wrap;margin:0;font:14px/1.4 ui-monospace,monospace}
+.qa-log details{border-top:1px solid var(--line);padding:6px 0}
+.qa-log summary{cursor:pointer;font-weight:600}
 .badges div.off{opacity:.35;filter:grayscale(1)}
 .aiout{white-space:pre-wrap;line-height:1.5;background:var(--soft);border-radius:12px;padding:14px}
 .aiout b{font-family:var(--ft)}
@@ -754,6 +783,10 @@ html.lang-la [data-v="co"],html.lang-la #dicBox,html.lang-zh [data-v="co"],html.
   <section><h3>Thème</h3><div class="tabs" id="setTheme"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Clair</button><button type="button" data-v="dark">Sombre</button><button type="button" data-v="night">Sombre la nuit</button></div>
     <p class="small">« Sombre la nuit » : sombre de 20 h à 7 h, clair le reste du temps.</p></section>
   <section><h3>Boutons</h3><div class="tabs" id="setBig"><button type="button" data-v="normal">Normaux</button><button type="button" data-v="big">Gros boutons</button></div></section>
+  <section><h3>Quiz de vocabulaire</h3><div class="tabs" id="setAuto"><button type="button" data-v="0">Valider avec le bouton</button><button type="button" data-v="1">Passer dès que c'est juste</button></div>
+    <p class="small">« Passer dès que c'est juste » : ta réponse est vérifiée pendant que tu tapes. Dès que le mot est bon, la question suivante arrive tout de suite. Si ce n'est pas encore bon, rien ne se passe : continue à taper ou valide.</p></section>
+  <section><h3>Langue du fait du jour</h3><div class="tabs" id="setFactL"><button type="button" data-v="fr">En français</button><button type="button" data-v="cible" id="setFactLc">Dans la langue étudiée</button></div>
+    <p class="small">Dans la langue étudiée, le fait est écrit simplement, avec la traduction en français à afficher si besoin. Le fait du jour est réécrit quand tu changes ce réglage.</p></section>
   <section><h3>Style <span id="stName"></span></h3><div class="tabs" id="setStyle"><button type="button" data-v="classique">Classique</button><button type="button" data-v="verre">Verre</button><button type="button" data-v="neon">Néon</button><button type="button" data-v="pastel">Pastel</button><button type="button" data-v="papier">Papier</button><button type="button" data-v="retro">Rétro</button><button type="button" data-v="minimal">Minimal</button><button type="button" data-v="allemagne">Allemagne</button><button type="button" data-v="bonbon">Bonbon</button><button type="button" data-v="nuit">Nuit d'encre</button></div>
     <p class="small">Change l'allure des cartes, des boutons et des cadres. Se combine avec la couleur et le fond.</p></section>
   <section><h3>Fond d'écran</h3><div class="tabs" id="setBg"><button type="button" data-v="photo">Photo</button><button type="button" data-v="draw">Dessin</button><button type="button" data-v="none">Uni</button></div>
@@ -825,6 +858,7 @@ html.lang-la [data-v="co"],html.lang-la #dicBox,html.lang-zh [data-v="co"],html.
       <button type="button" data-v="ee">Expression écrite</button></div>
     <div class="subnav right" id="sub-ia" hidden>
       <button type="button" data-v="conversation">Conversation</button>
+      <button type="button" data-v="questions">Poser une question</button>
       <button type="button" data-v="outils-ia">Correction, exercices, traducteur</button>
       <button type="button" data-v="photo">Photo : liste et copie</button>
       <button type="button" data-v="journal">Mon journal</button>
@@ -1106,6 +1140,18 @@ ensoleillé = sonnig</textarea></label>
     <p class="small" id="oiKey" style="margin:0"></p>
     <div class="tabs" id="oiTabs"><button type="button" data-o="corr" aria-pressed="true">Corriger un texte</button><button type="button" data-o="err" aria-pressed="false">Exercices sur mes erreurs</button><button type="button" data-o="gram" aria-pressed="false">Exercices de grammaire</button><button type="button" data-o="trad" aria-pressed="false">Traducteur</button><button type="button" data-o="ecrit" aria-pressed="false">Écrit type examen</button><button type="button" data-o="oral" aria-pressed="false">Préparer l'oral</button></div></div>
   <div class="rbox" id="oiBox"></div>
+</section>
+
+<section class="view" id="v-questions">
+  <div class="rbox"><h3>Poser une question</h3>
+    <p class="small" style="margin:0">Une question sur la grammaire, un mot, une règle, la prononciation ou la culture : l'IA répond clairement et brièvement, avec des exemples et des schémas.</p>
+    <div id="qaKey" hidden><p class="small" style="margin:0">Pour poser des questions, ajoute la clé d'API de ton IA dans les Paramètres. Elle reste sur ton appareil.</p><div class="row"><button type="button" class="prim" id="qaKeyBtn">Ouvrir les paramètres</button></div></div>
+    <textarea id="qaIn" style="min-height:84px" aria-label="Ta question"></textarea>
+    <div class="row"><button type="button" class="prim" id="qaGo">Demander</button><button type="button" id="qaNew" hidden>Nouvelle question</button></div>
+    <p class="small" id="qaFollow" style="margin:0" hidden>Tu peux poser une question de suite (« et au pluriel ? ») : l'IA se souvient de cet échange. « Nouvelle question » repart de zéro.</p>
+    <div class="qa-sug" id="qaSug"></div></div>
+  <div id="qaOut"></div>
+  <div id="qaLog"></div>
 </section>
 
 <section class="view" id="v-sauvegarde"><div class="rbox">
@@ -27516,7 +27562,7 @@ function show(){
 }
 function record(c,ok){const k=key(c),s=S.stats[k]||{ok:0,ko:0};ok?s.ok++:s.ko++;
   s.box=ok?Math.min(5,(s.box||0)+1):0;s.due=Date.now()+DAYS[ok?s.box:0]*864e5;S.stats[k]=s;trackDay(ok);save()}
-function validate(skip,pick){
+function validate(skip,pick,auto){
   const it=Q.cards[Q.i],m=Q.m,n=nounOf(it.c);
   const target=m==='g'?n.full:m==='p'?plOf(it.c):it.rev?it.c.q:it.c.a;
   const res=skip?{r:'ko'}:m==='g'?{r:pick===n.art?'ok':'ko'}:check($('ans').value,target);
@@ -27545,11 +27591,16 @@ function validate(skip,pick){
   $('go').textContent=Q.i+1<Q.cards.length?'Suivant':'Voir le score';
   const o=$('over');if(o)o.onclick=()=>{Q.ok++;Q.miss.pop();if(prev)S.stats[key(it.c)]=prev;else delete S.stats[key(it.c)];
     const dd=(S.days||{})[today()];if(dd)dd.n--;record(it.c,true);fb.innerHTML='<b>D\'accord, compté juste.</b>'+extraHTML(it.c);fb.className='fb ok';addExplain(it.c);live();updPool();$('go').focus()};
+  if(auto)return;
   addExplain(it.c);
   live();
   $('go').focus({preventScroll:true});
 }
 function next(){Q.i++;Q.i<Q.cards.length?show():finish()}
+/* réglage « Passer dès que c'est juste » : vérifie à chaque frappe, enchaîne seulement si c'est exactement bon */
+$('ans').addEventListener('input',()=>{if(S.autoNext!=='1'||!Q||Q.shown||Q.m==='g')return;
+  const it=Q.cards[Q.i],target=Q.m==='p'?plOf(it.c):it.rev?it.c.q:it.c.a,res=check($('ans').value,target);
+  if(res.r==='ok'||(res.r==='art'&&(!S.art||Q.m==='p'))){validate(false,undefined,true);next()}});
 function finish(){
   $('bar').style.width='100%';
   $('play').style.display='none';$('end').style.display='block';
@@ -27989,7 +28040,7 @@ function applySettings(){
   const r=document.documentElement,f=FONTS.find(x=>x.id===S.font)||FONTS[0];
   const th=S.theme||'auto',hr=new Date().getHours();
   if(th==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',th==='night'?(hr>=20||hr<7?'dark':'light'):th);
-  r.classList.toggle('big',S.big==='big');pressed('setBig',S.big||'normal');
+  r.classList.toggle('big',S.big==='big');pressed('setBig',S.big||'normal');pressed('setAuto',S.autoNext||'0');pressed('setFactL',S.factL||'fr');
   loadFont(f);r.style.setProperty('--fb','"'+f.b+'",system-ui,sans-serif');r.style.setProperty('--ft','"'+f.t+'",system-ui,sans-serif');r.style.setProperty('--fs',f.fs||'100%');
   r.style.zoom='';
   const a=S.anim||'on';r.classList.toggle('noanim',a==='off');r.classList.toggle('fx',a==='fx'||a==='max');r.classList.toggle('max',a==='max');
@@ -28005,7 +28056,7 @@ $('setFont').innerHTML=FONTS.map(f=>'<button type="button" data-f="'+f.id+'" sty
 /* other fonts are only downloaded when the settings panel is opened (to preview them) */
 $('setFont').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.font=b.dataset.f;applySettings();save()});
 setInterval(()=>{if(S.theme==='night')applySettings()},600000);
-[['setTheme','theme'],['setBg','bg'],['setAnim','anim'],['setBig','big'],['setStyle','style'],['setBlur','blur']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+[['setTheme','theme'],['setBg','bg'],['setAnim','anim'],['setBig','big'],['setStyle','style'],['setBlur','blur'],['setAuto','autoNext'],['setFactL','factL']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   S[k]=b.dataset.v;applySettings();if(k==='bg')setColor(S.color);save()}));
 
 $('setVeil').addEventListener('input',e=>{S.veil=+e.target.value;applySettings()});$('setVeil').addEventListener('change',save);
@@ -28013,7 +28064,7 @@ $('setPh').innerHTML=[['auto','Selon la couleur'],['day','Une par jour'],['slide
   PHOTOS.map(([id,n])=>'<button type="button" class="phb" data-p="'+id+'" title="'+n+'"><img src="bg-'+id+'.jpg" alt="" loading="lazy"><span>'+n+'</span></button>').join('');
 $('setPh').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.photo=b.dataset.p;S.bg='photo';applySettings();setColor(S.color);save()});
 {const pc=PHOTOS.filter(p=>p[2]);$('phCred').textContent=pc.length?'Photos de fond (Unsplash) : '+pc.map(p=>p[1]+' par '+p[2]).join(', ')+'. Les 9 premières couleurs ont aussi leur photo.':'Photos de fond : Unsplash. Une photo par couleur.'}
-$('setReset').onclick=()=>{['theme','bg','font','zoom','anim','big','style','veil','blur','photo'].forEach(k=>delete S[k]);applySettings();setColor('or');save()};
+$('setReset').onclick=()=>{['theme','bg','font','zoom','anim','big','style','veil','blur','photo','autoNext','factL'].forEach(k=>delete S[k]);applySettings();setColor('or');save()};
 let setLast=null;
 function openSet(o){const p=$('settings'),bk=$('setBack');$('gear').setAttribute('aria-expanded',String(o));
   if(o){FONTS.forEach(loadFont);setLast=document.activeElement;bk.hidden=false;requestAnimationFrame(()=>{bk.classList.add('on');p.classList.add('on')});setTimeout(()=>$('setX').focus(),50)}
@@ -29862,25 +29913,30 @@ if(!S.onb){if(S.days&&Object.keys(S.days).length){S.onb=1;save()}else setTimeout
 const FTH=['histoire','géographie','traditions et fêtes','langue et expressions','cuisine','sport','sciences et inventions','musique et arts','vie quotidienne et école','personnages célèbres','nature et animaux','villes et monuments'];
 let factBusy=null;
 const factPays=()=>window.LEN?(LEN.pays||'un pays anglophone (Royaume-Uni, États-Unis, Irlande, Canada, Australie, Nouvelle-Zélande…)'):'un pays germanophone (Allemagne, Autriche ou Suisse)';
-async function factGet(){const k=today();S.facts=S.facts||{};if(S.facts[k])return S.facts[k];if(!aiReady())return null;
+function factFl(){return S.factL==='cible'?'cible':'fr'}
+async function factGet(){const k=today();S.facts=S.facts||{};const fl=factFl();if(S.facts[k]&&(S.facts[k].fl||'fr')===fl)return S.facts[k];if(!aiReady())return null;
   if(factBusy)return factBusy;
   factBusy=(async()=>{const lg=window.LEN?LEN.name:'allemand',th=FTH[dayNum()%FTH.length],d=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long'});
-    const prev=Object.values(S.facts).map(f=>f.titre).slice(-60).join(' | ');
-    const r=await callAI('Donne UN fait culturel vrai, vérifiable et surprenant sur '+factPays()+', pour un élève francophone de collège ou de lycée qui apprend l\''+lg+'. Thème du jour : '+th+'. Si un événement important s\'est passé un '+d+' (anniversaire, fête, invention…), parle de lui ; sinon choisis un fait général sur le thème. N\'invente rien : en cas de doute, choisis un fait très connu.'+(prev?' Ne reprends aucun de ces sujets déjà traités : '+prev+'.':'')+
-      ' Réponds UNIQUEMENT avec un JSON valide, sans texte autour : {"titre":"titre court en français","pays":"nom du pays","fait":"3 ou 4 phrases simples en français","mots":[["mot ou expression en '+lg+' lié au fait","traduction française"],["…","…"],["…","…"]],"question":{"q":"question en français sur le fait","o":["réponse A","réponse B","réponse C"],"r":0}}',{max:900});
+    const prev=Object.keys(S.facts).filter(x=>x!==k).map(x=>S.facts[x].titre).slice(-60).join(' | ');
+    const C=fl==='cible',L=C?lg:'français',
+      rule=C?' Écris le titre, le fait et la question en '+lg+' simple (niveau A2-B1 : phrases courtes, mots courants), pour qu\'un élève puisse le lire.'+(window.LEN&&LEN.aiRule?' '+LEN.aiRule.replace(/^-\s*/,''):''):'';
+    const r=await callAI('Donne UN fait culturel vrai, vérifiable et surprenant sur '+factPays()+', pour un élève francophone de collège ou de lycée qui apprend l\''+lg+'. Thème du jour : '+th+'. Si un événement important s\'est passé un '+d+' (anniversaire, fête, invention…), parle de lui ; sinon choisis un fait général sur le thème. N\'invente rien : en cas de doute, choisis un fait très connu.'+(prev?' Ne reprends aucun de ces sujets déjà traités : '+prev+'.':'')+rule+
+      ' Réponds UNIQUEMENT avec un JSON valide, sans texte autour : {"titre":"titre court en '+L+'","pays":"nom du pays en français","fait":"3 ou 4 phrases simples en '+L+'",'+(C?'"fr":"traduction française du fait",':'')+'"mots":[["mot ou expression en '+lg+' lié au fait","traduction française"],["…","…"],["…","…"]],"question":{"q":"question en '+L+' sur le fait","o":["réponse A","réponse B","réponse C"],"r":0}}',{max:C?1600:900});
     const s=String(r),j=JSON.parse(s.slice(s.indexOf('{'),s.lastIndexOf('}')+1));
     if(!j.titre||!j.fait)throw{ai:0,t:'réponse incomplète'};
-    const f={titre:String(j.titre).slice(0,90),pays:String(j.pays||'').slice(0,40),fait:String(j.fait).slice(0,900),th,
+    const f={titre:String(j.titre).slice(0,C?160:90),pays:String(j.pays||'').slice(0,40),fait:String(j.fait).slice(0,C?1600:900),th,fl,
       mots:(Array.isArray(j.mots)?j.mots:[]).filter(m=>Array.isArray(m)&&m[0]&&m[1]).slice(0,3).map(m=>[String(m[0]).slice(0,60),String(m[1]).slice(0,60)])};
+    if(C&&j.fr)f.fr=String(j.fr).slice(0,900);
     const q=j.question;if(q&&q.q&&Array.isArray(q.o)&&q.o.length>=2&&+q.r>=0&&+q.r<q.o.length)f.q={q:String(q.q),o:q.o.map(String).slice(0,4),r:+q.r};
     S.facts[k]=f;save();return f})();
   try{return await factBusy}finally{factBusy=null}}
 function factWords(f){let d=S.decks.find(x=>x.id==='u-facts');if(!d){d={id:'u-facts',title:'Mots des faits du jour',cards:[]};S.decks.push(d)}
   f.mots.forEach(m=>{if(!d.cards.some(c=>c.a===m[0]))d.cards.push({q:m[1],a:m[0]})});save();try{renderDecks();renderThemes()}catch(e){}}
-function factHTML(f){return '<b>Le fait du jour</b><span class="fct-t">'+esc(f.titre)+'</span>'+(f.pays?'<span class="small">'+esc(f.pays)+(f.th?' · '+esc(f.th):'')+'</span>':'')+'<p class="fct-p">'+esc(f.fait)+'</p>'+
+function factHTML(f){const lq=f.fl==='cible'?' lang="'+QL+'"':'';return '<b>Le fait du jour</b><span class="fct-t"'+lq+'>'+esc(f.titre)+'</span>'+(f.pays?'<span class="small">'+esc(f.pays)+(f.th?' · '+esc(f.th):'')+'</span>':'')+'<p class="fct-p"'+lq+'>'+esc(f.fait)+'</p>'+
+  (f.fr?'<details class="fct-tr"><summary>Traduction en français</summary><p class="small" style="margin:6px 0 0">'+esc(f.fr)+'</p></details>':'')+
   (f.mots&&f.mots.length?'<div class="fct-m">'+f.mots.map(m=>'<span><b lang="'+QL+'">'+esc(m[0])+'</b> '+esc(m[1])+'</span>').join('')+'</div><div class="row"><button type="button" data-fk="words"'+(f.added?' disabled':'')+'>'+(f.added?'Mots ajoutés à tes listes':'Ajouter ces mots à mes listes')+'</button></div>':'')+
   (f.q?'<div class="fct-q"><p class="small" style="margin:0"><b>Question :</b> '+esc(f.q.q)+'</p><div class="opts">'+f.q.o.map((o,i)=>'<button type="button" data-fo="'+i+'"'+(f.ans!=null?' disabled class="'+(i===f.q.r?'okb':i===f.ans?'kob':'')+'"':'')+'>'+esc(o)+'</button>').join('')+'</div></div>':'')}
-async function factRender(el,full){if(!el)return;const k=today();let f=(S.facts||{})[k];
+async function factRender(el,full){if(!el)return;const k=today();let f=(S.facts||{})[k];if(f&&(f.fl||'fr')!==factFl()&&aiReady())f=null;
   const bind=()=>{el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const f=(S.facts||{})[k];
     if(b.dataset.fk==='retry'){factRender(el,full);return}if(!f)return;
     if(b.dataset.fk==='words'){factWords(f);f.added=1;save();factRender(el,full)}
@@ -29895,6 +29951,70 @@ async function factRender(el,full){if(!el)return;const k=today();let f=(S.facts|
 function factLogRender(){const el=$('factLog');if(!el)return;const ks=Object.keys(S.facts||{}).sort().reverse();
   el.innerHTML=ks.length?'<div class="rbox"><h3>Mes faits <span class="small">('+ks.length+')</span></h3>'+ks.slice(0,90).map(k=>{const f=S.facts[k];return'<details class="list"><summary><b>'+esc(f.titre)+'</b><span>'+dmy(k)+'</span></summary><div><p>'+esc(f.fait)+'</p>'+(f.mots&&f.mots.length?'<p class="small">'+f.mots.map(m=>esc(m[0])+' = '+esc(m[1])).join(' · ')+'</p>':'')+'</div></details>'}).join('')+'</div>':''}
 window.hmExtra=()=>factRender($('hmFact'),0);
+
+/* ---------- v4.7 : Poser une question (réponses claires avec schémas) ---------- */
+function qaSpecial(x){return /^```/.test(x)||/^\s*\|.*\|\s*$/.test(x)||/^#{1,4}\s/.test(x)||/^\s*[-*•]\s+/.test(x)||/^\s*\d+[.)]\s+/.test(x)||/^>/.test(x)}
+function qaInl(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[^*\w])\*([^*\n]+?)\*(?!\w)/g,'$1<i>$2</i>').replace(/`([^`]+)`/g,'<code>$1</code>')}
+function qaCells(l){return l.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(c=>c.trim())}
+function qaTable(rows){rows=rows.filter(r=>!/^\s*\|?\s*:?-{2,}/.test(r)&&!/^[\s|:-]+$/.test(r));if(!rows.length)return'';const h=qaCells(rows[0]);
+  return'<div class="qa-tw"><table class="qa-t"><thead><tr>'+h.map(c=>'<th>'+qaInl(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(1).map(r=>'<tr>'+qaCells(r).map(c=>'<td>'+qaInl(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function qaBlock(k,b){
+  if(/^(boites|boxes|cases|phrase)$/.test(k)){let o='';for(let i=0;i<b.length;i+=2){const w=qaCells(b[i]),lb=b[i+1]?qaCells(b[i+1]):[];
+      o+='<div class="qa-boxes">'+w.map((x,j)=>{const hl=/^\*/.test(x);x=x.replace(/^\*+|\*+$/g,'');return'<div class="qa-bx'+(hl?' hl':'')+'"><span>'+qaInl(x)+'</span>'+(lb[j]?'<small>'+qaInl(lb[j])+'</small>':'')+'</div>'}).join('')+'</div>'}return o}
+  if(/^(fleches|flèches|schema|schéma|flux)$/.test(k))return b.map(l=>'<div class="qa-flow">'+l.split(/\s*(?:->|→|=>)\s*/).filter(Boolean).map(s=>'<span class="st">'+qaInl(s)+'</span>').join('<span class="ar" aria-hidden="true">→</span>')+'</div>').join('');
+  if(/^(frise|timeline)$/.test(k)){const it=b.length===1&&b[0].includes('|')?qaCells(b[0]):b;
+    return'<div class="qa-tl">'+it.map(x=>{const m=x.match(/^([^:]{1,40}):\s*(.+)$/);return'<div class="pt">'+(m?'<b>'+qaInl(m[1])+'</b>'+qaInl(m[2]):qaInl(x))+'</div>'}).join('')+'</div>'}
+  return'<pre class="qa-pre">'+esc(b.join('\n'))+'</pre>'}
+function qaMD(t){const L=noEmo(String(t)).replace(/\r/g,'').split('\n'),out=[];let i=0;
+  while(i<L.length){const l=L[i];
+    const f=l.match(/^```\s*([\wéè]*)/);if(f){const k=(f[1]||'').toLowerCase(),b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;out.push(qaBlock(k,b.filter(x=>x.trim())));continue}
+    if(/^\s*\|.*\|\s*$/.test(l)){const r=[];while(i<L.length&&/^\s*\|.*\|\s*$/.test(L[i]))r.push(L[i++]);out.push(qaTable(r));continue}
+    if(/^#{1,4}\s/.test(l)){out.push('<h4>'+qaInl(l.replace(/^#+\s*/,''))+'</h4>');i++;continue}
+    if(/^\s*[-*•]\s+/.test(l)){const r=[];while(i<L.length&&/^\s*[-*•]\s+/.test(L[i]))r.push('<li>'+qaInl(L[i++].replace(/^\s*[-*•]\s+/,''))+'</li>');out.push('<ul>'+r.join('')+'</ul>');continue}
+    if(/^\s*\d+[.)]\s+/.test(l)){const r=[];while(i<L.length&&/^\s*\d+[.)]\s+/.test(L[i]))r.push('<li>'+qaInl(L[i++].replace(/^\s*\d+[.)]\s+/,''))+'</li>');out.push('<ol>'+r.join('')+'</ol>');continue}
+    if(/^>/.test(l)){const r=[];while(i<L.length&&/^>/.test(L[i]))r.push(qaInl(L[i++].replace(/^>\s?/,'')));out.push('<div class="qa-ex">'+r.join('<br>')+'</div>');continue}
+    if(!l.trim()){i++;continue}
+    const p=[];do{p.push(qaInl(L[i++]))}while(i<L.length&&L[i].trim()&&!qaSpecial(L[i]));out.push('<p>'+p.join('<br>')+'</p>')}
+  return out.join('')}
+let QA_T=[],qaBusy=false;
+function qaSugs(){const lg=window.LEN?LEN.name:'allemand';
+  if(window.LEN&&Array.isArray(LEN.qaSug))return LEN.qaSug;
+  if(!window.LEN)return['Quand utilise-t-on le datif ?','Où se place le verbe dans une subordonnée ?','Parfait : haben ou sein ?','Quelle différence entre wenn et als ?','Comment marchent les prépositions à deux cas ?','Comment former le comparatif ?'];
+  const g=Array.isArray(LEN.gram)?LEN.gram:[];return g.length?g.map(x=>'Explique-moi '+x+'.'):['Explique-moi une règle importante en '+lg+'.']}
+function qaSys(){const lg=window.LEN?LEN.name:'allemand';
+  return'Tu es un professeur de '+lg+' bienveillant pour un élève francophone de collège ou de lycée. Tu réponds en français à ses questions sur la langue : grammaire, vocabulaire, prononciation, orthographe, expressions, culture.\n'+
+  'Règles :\n- Commence par la réponse directe en une ou deux phrases.\n- Puis explique simplement, avec 2 ou 3 exemples en '+lg+' suivis de leur traduction.\n- Sois concis : 150 mots au maximum, schémas non compris. Pas de remplissage.\n'+
+  '- Ajoute au moins un schéma dès qu\'il aide à comprendre, en utilisant UNIQUEMENT ces formats :\n'+
+  '  * un tableau Markdown (| colonne | colonne |) pour les conjugaisons, déclinaisons et comparaisons ;\n'+
+  '  * un bloc ```boites``` : ligne 1 = les mots ou groupes de la phrase séparés par |, ligne 2 = le rôle de chacun séparé par | ; mets * devant l\'élément à mettre en valeur ;\n'+
+  '  * un bloc ```fleches``` : une méthode ou un choix par ligne, étapes séparées par -> (exemple : Il y a un mouvement ? -> oui -> accusatif) ;\n'+
+  '  * un bloc ```frise``` : une ligne par moment, au format « moment : exemple » (pour situer les temps du passé au futur).\n'+
+  '- Mise en forme : **gras** pour les mots clés, - pour les listes, > au début d\'une ligne d\'exemple. Pas de HTML.\n'+
+  '- Si tu n\'es pas sûr, dis-le. Si la question n\'a rien à voir avec la langue ou son apprentissage, réponds en une phrase et propose une question sur le '+lg+'.'+
+  (window.LEN&&LEN.aiRule?'\n'+LEN.aiRule:'')}
+function qaCard(q,a){return'<div class="rbox qa"><p class="qa-q">'+esc(q)+'</p><div class="qa-a">'+qaMD(a)+'</div></div>'}
+function qaRender(){const ok=aiReady();$('qaKey').hidden=ok;$('qaIn').disabled=$('qaGo').disabled=!ok||qaBusy;
+  const sg=qaSugs();$('qaIn').placeholder='Ex. : '+sg[0];
+  const d=dayNum(),pick=[0,1,2,3].map(i=>sg[(d+i)%sg.length]).filter((x,i,a)=>a.indexOf(x)===i);
+  $('qaSug').innerHTML=ok?pick.map(s=>'<button type="button" data-s="'+esc(s)+'">'+esc(s)+'</button>').join(''):'';
+  $('qaNew').hidden=$('qaFollow').hidden=!QA_T.length;
+  $('qaOut').innerHTML=QA_T.map(x=>qaCard(x.q,x.a)).join('');
+  const lg=(S.qa||[]);$('qaLog').innerHTML=lg.length?'<div class="rbox qa-log"><h3>Mes questions <span class="small">('+lg.length+')</span></h3>'+lg.map(x=>'<details><summary>'+esc(x.q)+'</summary><div class="qa"><div class="qa-a" style="margin-top:8px">'+qaMD(x.a)+'</div></div></details>').join('')+'<div class="row"><button type="button" id="qaClr">Effacer l\'historique</button></div></div>':'';
+  const c=$('qaClr');if(c)c.onclick=()=>{S.qa=[];save();qaRender()}}
+async function qaAsk(){const q=$('qaIn').value.trim();if(!q||qaBusy||!aiReady())return;qaBusy=true;
+  const msgs=[];QA_T.slice(-3).forEach(x=>{msgs.push({role:'user',content:x.q},{role:'assistant',content:x.a})});msgs.push({role:'user',content:q});
+  qaRender();$('qaOut').insertAdjacentHTML('beforeend','<div class="rbox qa" id="qaWait"><p class="qa-q">'+esc(q)+'</p><p class="small" style="margin:0"><span class="spin"></span>L\'IA réfléchit…</p></div>');
+  try{const a=String(await callAI(q,{system:qaSys(),msgs,max:1500})).trim();if(!a)throw{ai:0,t:'réponse vide'};
+    QA_T.push({q,a});S.qa=[{q,a,d:today()}].concat(S.qa||[]).slice(0,40);save();$('qaIn').value='';qaBusy=false;qaRender();
+    const cs=$('qaOut').querySelectorAll('.qa');if(cs.length)cs[cs.length-1].scrollIntoView({behavior:'smooth',block:'start'})}
+  catch(e){qaBusy=false;qaRender();$('qaOut').insertAdjacentHTML('beforeend','<div class="rbox qa"><p class="qa-q">'+esc(q)+'</p><p class="small" style="margin:0">Pas de réponse : '+esc(aiErr(e))+'</p></div>')}}
+$('qaGo').onclick=qaAsk;
+$('qaIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();qaAsk()}});
+$('qaNew').onclick=()=>{QA_T=[];$('qaIn').value='';qaRender();$('qaIn').focus()};
+$('qaSug').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;$('qaIn').value=b.dataset.s;qaAsk()});
+$('qaKeyBtn').onclick=()=>openSet(true);
+{const c=$('setFactLc');if(c)c.textContent='En '+(window.LEN?LEN.name:'allemand');
+ const s=$('setFactL');if(s)s.addEventListener('click',e=>{if(!e.target.closest('button'))return;setTimeout(()=>{const h=$('hmFact'),b=$('factBox');if(h&&h.isConnected)factRender(h,0);if(b&&b.offsetParent)factRender(b,1)},0)})}
 BADGES.push(['','10 faits du jour lus',x=>Object.keys(S.facts||{}).length>=10],['','30 faits du jour lus',x=>Object.keys(S.facts||{}).length>=30]);
 
 /* ---------- v4.1: German / English cousins (same family of languages) ---------- */
@@ -30139,7 +30259,7 @@ if(window.LEN){
   try{if(LEN.keys){$('keys').querySelectorAll('button:not([id])').forEach(b=>b.remove());$('skip').insertAdjacentHTML('beforebegin',LEN.keys.map(k=>'<button type="button" class="kx">'+k+'</button>').join(''))}}catch(e){}
 }
 
-const VIEWS=['accueil','vocabulaire','conversation','progression','jeux','examen','outils-ia','sauvegarde','duel','controle','co','gramex','imprimer','mesmots','culture','partage','profils','photo','terminaisons','irreguliers','modaux','declinaisons','prepositions','reponses-quiz','reponses-tableaux','ce','ee','seance','defi','memo','fauxamis','idiomes','journal','histoire','cblanc','erreurs'];
+const VIEWS=['accueil','vocabulaire','conversation','progression','jeux','examen','outils-ia','sauvegarde','duel','controle','co','gramex','imprimer','mesmots','culture','partage','profils','photo','terminaisons','irreguliers','modaux','declinaisons','prepositions','reponses-quiz','reponses-tableaux','ce','ee','seance','defi','memo','fauxamis','idiomes','journal','histoire','cblanc','erreurs','questions'];
 let rtDone=false;
 let curV=null;
 function showView(v){
@@ -30160,6 +30280,7 @@ function showView(v){
   if(v==='jeux'&&!$('jxBox').firstChild)jxStart();
   if(v==='examen'&&!EX)exHome();
   if(v==='outils-ia')oiRender();
+  if(v==='questions')qaRender();
   if(v==='duel'&&!DU)duHome();
   if(v==='controle')renderCT();
   if(v==='mesmots')renderMM();
