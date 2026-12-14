@@ -280,6 +280,21 @@ details.list[open]>div{animation:viewIn .3s}
 .setp.on section:nth-of-type(1){animation-delay:.05s}.setp.on section:nth-of-type(2){animation-delay:.1s}.setp.on section:nth-of-type(3){animation-delay:.15s}.setp.on section:nth-of-type(4){animation-delay:.2s}.setp.on section:nth-of-type(5){animation-delay:.25s}.setp.on section:nth-of-type(6){animation-delay:.3s}
 .setp h3{margin:0;font:800 18px var(--ft);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .setp h3 span{font:500 14px var(--fb);color:var(--mute)}
+.setp{width:min(620px,100%)}
+.setp .set-wrap{display:flex;gap:18px;align-items:flex-start}
+.setp .set-rail{position:sticky;top:0;display:flex;flex-direction:column;gap:6px;flex:none;width:118px}
+.setp .set-rail button{width:100%;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:15px;text-align:left}
+.setp .set-rail button[aria-selected=true]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.setp .set-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:22px}
+.setp section.toff{display:none}
+.setp .set-foot{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:16px}
+/* v4.8 : réglages d'affichage */
+html.w-narrow .wrap{max-width:860px}html.w-wide .wrap{max-width:none}
+html.lh-tight main :is(p,li,td,summary,label,.small){line-height:1.3}html.lh-loose main :is(p,li,td,summary,label,.small){line-height:1.85}
+html.hc{--mute:var(--ink);--line:var(--ink)}
+html.hmh-seance .hm-c[data-go="seance"],html.hmh-express .hm-c[data-go="express"],html.hmh-defi .hm-c[data-go="defi"],html.hmh-erreurs .hm-c[data-go="erreurs"],html.hmh-mot .hm-c.hm-w:not(#hmFact),html.hmh-fait #hmFact{display:none!important}
+#setHm button[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+@media(max-width:560px){.setp{padding:16px 12px 32px;gap:16px}.setp .set-wrap{gap:10px}.setp .set-rail{width:86px}.setp .set-rail button{padding:0 8px;font-size:13px}}
 .fonts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fonts button{min-height:58px;font-weight:600;border-color:var(--line);display:flex;flex-direction:column;justify-content:center;line-height:1.2;padding:6px 10px;text-align:left;align-items:flex-start}
 .fonts button small{font-size:12px;font-weight:400;color:var(--mute);font-family:var(--fb)}
@@ -609,6 +624,48 @@ html.max .nav button{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 .qa-tl .pt::before{content:"";position:absolute;top:-9px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--acc)}
 .qa-tl .pt b{display:block;font-size:13px;color:var(--mute)}
 .qa-pre{white-space:pre-wrap;margin:0;font:14px/1.4 ui-monospace,monospace}
+/* ===== v5.0 : nouveaux réglages ===== */
+html.r-sq .rbox,html.r-sq .card,html.r-sq .hm-c,html.r-sq .fct-m span,html.r-sq .setp section,html.r-sq .sk-b,html.r-sq .qa-ex{border-radius:3px!important}
+html.r-sq :is(button,input,textarea,select):not(.sws button):not(.phb){border-radius:3px!important}
+html.r-sq .chip,html.r-sq .nav button{border-radius:4px!important}
+html.r-rd .rbox,html.r-rd .card,html.r-rd .hm-c,html.r-rd .setp section{border-radius:30px!important}
+html.r-rd :is(button):not(.sws button):not(.phb):not(.tog):not(.hm-c){border-radius:999px!important}
+html.r-rd :is(input,textarea,select){border-radius:18px!important}
+html.dens-c .rbox{padding:12px!important;gap:6px!important}
+html.dens-c .card{padding:16px!important;gap:12px!important;min-height:0!important}
+html.dens-c .view>.rbox+.card,html.dens-c .view>.rbox+.rbox{margin-top:8px!important}
+html.dens-a .rbox{padding:clamp(16px,4vw,30px)!important;gap:16px!important}
+html.dens-a .card{gap:26px!important}
+html.dens-a .view>.rbox+.card,html.dens-a .view>.rbox+.rbox{margin-top:26px!important}
+html.noshd :is(.card,.rbox,.hm-c,.setp,main button,.chip,.fct-m span,.sk-b){box-shadow:none!important}
+html.noshd :is(.card,.rbox,.hm-c,h1,h2,h3){text-shadow:none!important}
+html.nopill #dpill{display:none!important}
+html.nohello .hm-g{display:none!important}
+html.noring .hm-ring{display:none!important}
+.tmr{font-weight:700;margin-right:10px;font-variant-numeric:tabular-nums}.tmr.low{color:#c62828}
+/* ===== v4.9 : Saynètes ===== */
+#v-saynetes details>summary{cursor:pointer}
+.sk-form{display:flex;flex-direction:column;gap:14px;margin-top:12px}
+.sk-f{display:flex;flex-direction:column;gap:6px}
+.sk-lb{margin:0;font-weight:700}
+.sk-f textarea,.sk-f input[type=text]{width:100%}
+#v-saynetes[data-mode="spec"] .sk-act,#v-saynetes[data-mode="act"] .sk-spec{display:none}
+.sk-ch-w{display:flex;flex-wrap:wrap;gap:6px}
+.sk-ch{padding:4px 10px;border-radius:999px;border:2px solid var(--c);font-size:14px}
+.sk-ch small{color:var(--mute)}
+.sk-lines{display:flex;flex-direction:column;gap:10px}
+.sk-l{display:flex;flex-direction:column;gap:2px;max-width:94%;align-self:flex-start}
+.sk-l.me{align-self:flex-end;align-items:flex-end}
+.sk-n{font-size:13px;color:var(--c)}
+.sk-b{display:flex;flex-direction:column;gap:4px;padding:10px 14px;border-radius:16px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg));line-height:1.45}
+.sk-l.me .sk-b{background:color-mix(in srgb,var(--c) 22%,var(--bg))}
+.sk-py{font-size:.92em;color:var(--mute)}
+.sk-fr{font-size:.92em;color:var(--mute);font-style:italic}
+.sk-d summary{font-size:13px;color:var(--mute)}
+.sk-s{align-self:flex-start;min-height:0;padding:2px 10px;font-size:13px;border-radius:999px}
+.sk-fix{font-size:14px;border-left:4px solid var(--acc);padding:4px 10px;max-width:100%}
+.sk-in{display:flex;flex-direction:column;gap:8px}
+.sk-in textarea{width:100%}
 .qa-log details{border-top:1px solid var(--line);padding:6px 0}
 .qa-log summary{cursor:pointer;font-weight:600}
 .badges div.off{opacity:.35;filter:grayscale(1)}
@@ -779,28 +836,85 @@ html.lang-la [data-v="co"],html.lang-la #dicBox,html.lang-zh [data-v="co"],html.
 <div class="setback" id="setBack" hidden></div>
 <aside class="setp" id="settings" role="dialog" aria-modal="true" aria-labelledby="setT">
   <div class="sh"><h2 id="setT">Paramètres</h2><button type="button" id="setX" aria-label="Fermer les paramètres">Fermer</button></div>
-  <section><h3>Couleur <span id="swName">Or</span></h3><div class="sws" id="sws"></div></section>
-  <section><h3>Thème</h3><div class="tabs" id="setTheme"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Clair</button><button type="button" data-v="dark">Sombre</button><button type="button" data-v="night">Sombre la nuit</button></div>
+  <div class="set-wrap">
+  <nav class="set-rail" id="setRail" role="tablist" aria-orientation="vertical" aria-label="Catégories de réglages">
+    <button type="button" role="tab" data-t="app" aria-selected="true">Apparence</button>
+    <button type="button" role="tab" data-t="fond" aria-selected="false" tabindex="-1">Fond</button>
+    <button type="button" role="tab" data-t="etude" aria-selected="false" tabindex="-1">Apprendre</button>
+    <button type="button" role="tab" data-t="accueil" aria-selected="false" tabindex="-1">Accueil</button>
+    <button type="button" role="tab" data-t="sons" aria-selected="false" tabindex="-1">Sons et voix</button>
+    <button type="button" role="tab" data-t="ia" aria-selected="false" tabindex="-1">IA</button>
+  </nav>
+  <div class="set-main">
+  <section data-t="app"><h3>Couleur <span id="swName">Or</span></h3><div class="sws" id="sws"></div></section>
+  <section data-t="app"><h3>Thème</h3><div class="tabs" id="setTheme"><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Clair</button><button type="button" data-v="dark">Sombre</button><button type="button" data-v="night">Sombre la nuit</button></div>
     <p class="small">« Sombre la nuit » : sombre de 20 h à 7 h, clair le reste du temps.</p></section>
-  <section><h3>Boutons</h3><div class="tabs" id="setBig"><button type="button" data-v="normal">Normaux</button><button type="button" data-v="big">Gros boutons</button></div></section>
-  <section><h3>Quiz de vocabulaire</h3><div class="tabs" id="setAuto"><button type="button" data-v="0">Valider avec le bouton</button><button type="button" data-v="1">Passer dès que c'est juste</button></div>
+  <section data-t="app"><h3>Boutons</h3><div class="tabs" id="setBig"><button type="button" data-v="normal">Normaux</button><button type="button" data-v="big">Gros boutons</button></div></section>
+  <section data-t="etude"><h3>Quiz de vocabulaire</h3><div class="tabs" id="setAuto"><button type="button" data-v="0">Valider avec le bouton</button><button type="button" data-v="1">Passer dès que c'est juste</button></div>
     <p class="small">« Passer dès que c'est juste » : ta réponse est vérifiée pendant que tu tapes. Dès que le mot est bon, la question suivante arrive tout de suite. Si ce n'est pas encore bon, rien ne se passe : continue à taper ou valide.</p></section>
-  <section><h3>Langue du fait du jour</h3><div class="tabs" id="setFactL"><button type="button" data-v="fr">En français</button><button type="button" data-v="cible" id="setFactLc">Dans la langue étudiée</button></div>
+  <section data-t="etude"><h3>Langue du fait du jour</h3><div class="tabs" id="setFactL"><button type="button" data-v="fr">En français</button><button type="button" data-v="cible" id="setFactLc">Dans la langue étudiée</button></div>
     <p class="small">Dans la langue étudiée, le fait est écrit simplement, avec la traduction en français à afficher si besoin. Le fait du jour est réécrit quand tu changes ce réglage.</p></section>
-  <section><h3>Style <span id="stName"></span></h3><div class="tabs" id="setStyle"><button type="button" data-v="classique">Classique</button><button type="button" data-v="verre">Verre</button><button type="button" data-v="neon">Néon</button><button type="button" data-v="pastel">Pastel</button><button type="button" data-v="papier">Papier</button><button type="button" data-v="retro">Rétro</button><button type="button" data-v="minimal">Minimal</button><button type="button" data-v="allemagne">Allemagne</button><button type="button" data-v="bonbon">Bonbon</button><button type="button" data-v="nuit">Nuit d'encre</button></div>
+  <section data-t="app"><h3>Style <span id="stName"></span></h3><div class="tabs" id="setStyle"><button type="button" data-v="classique">Classique</button><button type="button" data-v="verre">Verre</button><button type="button" data-v="neon">Néon</button><button type="button" data-v="pastel">Pastel</button><button type="button" data-v="papier">Papier</button><button type="button" data-v="retro">Rétro</button><button type="button" data-v="minimal">Minimal</button><button type="button" data-v="allemagne">Allemagne</button><button type="button" data-v="bonbon">Bonbon</button><button type="button" data-v="nuit">Nuit d'encre</button></div>
     <p class="small">Change l'allure des cartes, des boutons et des cadres. Se combine avec la couleur et le fond.</p></section>
-  <section><h3>Fond d'écran</h3><div class="tabs" id="setBg"><button type="button" data-v="photo">Photo</button><button type="button" data-v="draw">Dessin</button><button type="button" data-v="none">Uni</button></div>
+  <section data-t="fond"><h3>Fond d'écran</h3><div class="tabs" id="setBg"><button type="button" data-v="photo">Photo</button><button type="button" data-v="draw">Dessin</button><button type="button" data-v="none">Uni</button></div>
     <div id="phWrap" style="display:flex;flex-direction:column;gap:10px">
       <div class="phs" id="setPh"></div>
       <label>Voile sur la photo <span id="veilV">0 %</span><input type="range" class="rng" id="setVeil" min="0" max="80" step="5" aria-label="Voile sur la photo"></label>
       <div class="tabs" id="setBlur"><button type="button" data-v="0">Photo nette</button><button type="button" data-v="1">Photo floutée</button></div></div>
     <p class="small" id="phCred">Photos de fond : Unsplash.</p></section>
-  <section><h3>Police</h3><div class="fonts" id="setFont"></div></section>
- <section><h3>Animations</h3><div class="tabs" id="setAnim"><button type="button" data-v="off">Aucune</button><button type="button" data-v="on">Normales</button><button type="button" data-v="fx">Plein d'animations</button><button type="button" data-v="max">À fond</button></div>
-    <button type="button" id="setReset" style="margin-top:8px">Remettre les réglages par défaut</button><button type="button" id="setOnb">Revoir l'écran de bienvenue</button></section>
-  <section><h3>Langue étudiée</h3><div class="tabs nolx" id="setLang"><button type="button" data-v="de">Allemand</button><button type="button" data-v="en">Anglais</button><button type="button" data-v="es">Espagnol</button><button type="button" data-v="la">Latin</button><button type="button" data-v="zh">Chinois</button></div>
+  <section data-t="app"><h3>Police</h3><div class="fonts" id="setFont"></div></section>
+ <section data-t="app"><h3>Animations</h3><div class="tabs" id="setAnim"><button type="button" data-v="off">Aucune</button><button type="button" data-v="on">Normales</button><button type="button" data-v="fx">Plein d'animations</button><button type="button" data-v="max">À fond</button></div>
+</section>
+  <section data-t="app"><h3>Largeur de la page</h3><div class="tabs" id="setWide"><button type="button" data-v="narrow">Étroite</button><button type="button" data-v="normal">Normale</button><button type="button" data-v="wide">Très large</button></div>
+    <p class="small">Surtout utile sur ordinateur : une page plus étroite se lit plus facilement.</p></section>
+  <section data-t="app"><h3>Espacement des lignes</h3><div class="tabs" id="setLh"><button type="button" data-v="tight">Serré</button><button type="button" data-v="normal">Normal</button><button type="button" data-v="loose">Aéré</button></div></section>
+  <section data-t="app"><h3>Contraste</h3><div class="tabs" id="setHc"><button type="button" data-v="0">Normal</button><button type="button" data-v="1">Renforcé</button></div>
+    <p class="small">Bordures plus marquées et textes secondaires plus foncés, pour lire plus facilement.</p></section>
+  <section data-t="etude"><h3>Fautes de frappe</h3><div class="tabs" id="setTypo"><button type="button" data-v="strict">Strictes</button><button type="button" data-v="normal">Normales</button><button type="button" data-v="lax">Indulgentes</button></div>
+    <p class="small">Strictes : une petite faute est comptée fausse (on te montre la bonne orthographe). Indulgentes : on accepte plus d'erreurs de frappe dans les mots un peu longs.</p></section>
+  <section data-t="etude"><h3>Indices</h3><div class="tabs" id="setHints"><button type="button" data-v="on">Affichés</button><button type="button" data-v="off">Masqués</button></div>
+    <p class="small">L'indice est la petite aide sous certains mots du quiz de vocabulaire.</p></section>
+  <section data-t="etude"><h3>Après une bonne réponse</h3><div class="tabs" id="setAdv"><button type="button" data-v="0">J'appuie sur Suivant</button><button type="button" data-v="1.5">Passer seul (1,5 s)</button><button type="button" data-v="3">Passer seul (3 s)</button></div>
+    <p class="small">Après une mauvaise réponse, on attend toujours ton clic, pour que tu aies le temps de lire la correction.</p></section>
+  <section data-t="etude"><h3>Objectif du jour <span>mots par jour</span></h3><div class="tabs" id="setGoal"><button type="button" data-v="10">10</button><button type="button" data-v="20">20</button><button type="button" data-v="30">30</button><button type="button" data-v="50">50</button><button type="button" data-v="100">100</button></div></section>
+  <section data-t="etude"><h3>Confettis</h3><div class="tabs" id="setConf"><button type="button" data-v="on">Oui</button><button type="button" data-v="off">Non</button></div>
+    <p class="small">Les confettis tombent après une série parfaite.</p></section>
+  <section data-t="accueil"><h3>Cartes de l'accueil</h3><div class="tabs" id="setHm"><button type="button" data-h="seance">Séance de 10 min</button><button type="button" data-h="express">Révision express</button><button type="button" data-h="defi">Défi du jour</button><button type="button" data-h="erreurs">Carnet d'erreurs</button><button type="button" data-h="mot">Mot du jour</button><button type="button" data-h="fait">Fait du jour</button></div>
+    <p class="small">Touche une carte pour l'afficher ou la masquer sur l'accueil. Une carte allumée est affichée.</p></section>
+  <section data-t="sons"><h3>Sons de réponse</h3><div class="tabs" id="setSnd"><button type="button" data-v="off">Aucun</button><button type="button" data-v="on">Bip juste / faux</button></div>
+    <p class="small">Un petit son aigu quand c'est juste, grave quand c'est faux (quiz et jeux).</p></section>
+  <section data-t="sons"><h3>Lecture à voix haute</h3><div class="tabs" id="setVoice"><button type="button" data-v="off">Désactivée</button><button type="button" data-v="btn">Bouton Écouter</button><button type="button" data-v="auto">Automatique</button></div>
+    <p class="small">Après chaque réponse du quiz de vocabulaire, le mot est lu avec la voix de ton téléphone. Si ton téléphone n'a pas la voix de la langue étudiée, rien n'est lu.</p></section>
+  <section data-t="sons"><h3>Vitesse de la voix</h3><div class="tabs" id="setRate"><button type="button" data-v="0.7">Lente</button><button type="button" data-v="0.9">Normale</button><button type="button" data-v="1.1">Rapide</button></div>
+    <div class="row"><button type="button" id="setSay">Tester la voix</button></div></section>
+  <section data-t="app"><h3>Coins</h3><div class="tabs" id="setRad"><button type="button" data-v="sq">Carrés</button><button type="button" data-v="normal">Normaux</button><button type="button" data-v="rd">Très arrondis</button></div>
+    <p class="small">La forme des cartes, des cadres et des boutons.</p></section>
+  <section data-t="app"><h3>Densité</h3><div class="tabs" id="setDens"><button type="button" data-v="c">Compacte</button><button type="button" data-v="normal">Normale</button><button type="button" data-v="a">Aérée</button></div>
+    <p class="small">Compacte : moins de marges, plus de choses à l'écran. Aérée : plus d'espace autour des blocs.</p></section>
+  <section data-t="app"><h3>Ombres</h3><div class="tabs" id="setShd"><button type="button" data-v="on">Oui</button><button type="button" data-v="off">Non</button></div>
+    <p class="small">Enlève les ombres et les lueurs autour des cartes et des boutons, pour une allure plus plate.</p></section>
+  <section data-t="app"><h3>Pastille de série <span>en haut</span></h3><div class="tabs" id="setPill"><button type="button" data-v="on">Affichée</button><button type="button" data-v="off">Masquée</button></div></section>
+  <section data-t="etude"><h3>Accents et tréma</h3><div class="tabs" id="setAcc"><button type="button" data-v="tol">Tolérants</button><button type="button" data-v="strict">Stricts</button></div>
+    <p class="small">Tolérants : « Baecker » ou « Backer » sont acceptés pour « Bäcker ». Stricts : il faut écrire les accents et les lettres spéciales, sinon la réponse est comptée fausse (avec la bonne orthographe). Sans effet en chinois.</p></section>
+  <section data-t="etude"><h3>Ordre des questions</h3><div class="tabs" id="setOrd"><button type="button" data-v="rand">Mélangé</button><button type="button" data-v="list">Dans l'ordre des listes</button></div></section>
+  <section data-t="etude"><h3>Revoir les erreurs tout de suite</h3><div class="tabs" id="setRep"><button type="button" data-v="off">Non</button><button type="button" data-v="on">Oui, quelques questions plus tard</button></div>
+    <p class="small">Un mot raté revient une fois, 4 questions plus loin, pour le fixer. La seconde tentative ne change pas tes statistiques.</p></section>
+  <section data-t="etude"><h3>Chrono par question</h3><div class="tabs" id="setTmr"><button type="button" data-v="0">Aucun</button><button type="button" data-v="10">10 s</button><button type="button" data-v="20">20 s</button><button type="button" data-v="30">30 s</button></div>
+    <p class="small">Quand le temps est écoulé, la question est comptée fausse et la réponse s'affiche.</p></section>
+  <section data-t="accueil"><h3>Page de démarrage</h3><div class="tabs" id="setStart"><button type="button" data-v="accueil">Accueil</button><button type="button" data-v="last">Là où j'étais</button><button type="button" data-v="vocabulaire">Quiz de vocabulaire</button><button type="button" data-v="seance">Séance de 10 min</button></div>
+    <p class="small">Ce qui s'ouvre quand tu lances l'appli.</p></section>
+  <section data-t="accueil"><h3>Salutation</h3><div class="tabs" id="setHello"><button type="button" data-v="on">Affichée</button><button type="button" data-v="off">Masquée</button></div></section>
+  <section data-t="accueil"><h3>Anneau d'objectif</h3><div class="tabs" id="setRing"><button type="button" data-v="on">Affiché</button><button type="button" data-v="off">Masqué</button></div></section>
+  <section data-t="sons"><h3>Volume des sons</h3><div class="tabs" id="setVol"><button type="button" data-v="0.5">Bas</button><button type="button" data-v="1">Normal</button><button type="button" data-v="1.6">Fort</button></div></section>
+  <section data-t="sons"><h3>Timbre des sons</h3><div class="tabs" id="setWave"><button type="button" data-v="sine">Doux</button><button type="button" data-v="triangle">Rond</button><button type="button" data-v="square">Rétro</button></div></section>
+  <section data-t="sons"><h3>Voix</h3><label>Voix utilisée <select id="setVname"></select></label>
+    <p class="small" id="setVinfo">Les voix viennent de ton appareil. « Automatique » laisse le téléphone choisir.</p></section>
+  <section data-t="sons"><h3>Hauteur de la voix</h3><div class="tabs" id="setPitch"><button type="button" data-v="0.8">Grave</button><button type="button" data-v="1">Normale</button><button type="button" data-v="1.25">Aiguë</button></div></section>
+  <section data-t="sons"><h3>Lire la question</h3><div class="tabs" id="setSayq"><button type="button" data-v="off">Non</button><button type="button" data-v="on">Oui</button></div>
+    <p class="small">Quand la question est un mot de la langue étudiée (sens « langue vers français »), il est lu à voix haute dès qu'il s'affiche.</p></section>
+  <section data-t="etude"><h3>Langue étudiée</h3><div class="tabs nolx" id="setLang"><button type="button" data-v="de">Allemand</button><button type="button" data-v="en">Anglais</button><button type="button" data-v="es">Espagnol</button><button type="button" data-v="la">Latin</button><button type="button" data-v="zh">Chinois</button></div>
     <p class="small">Chaque langue garde sa propre progression. L'appli redémarre pour changer.</p></section>
-  <section><h3>IA pour créer des listes</h3>
+  <section data-t="ia"><h3>IA pour créer des listes</h3>
     <p class="small">Mets la clé d'API de ton IA pour générer des listes de vocabulaire (onglet Vocabulaire, « Créer une liste »). La clé reste enregistrée seulement sur cet appareil et n'est envoyée qu'au service choisi.</p>
     <label>Service
       <select id="aiProv"><option value="">Aucun (Claude intégré si disponible)</option><option value="anthropic">Claude (Anthropic)</option><option value="openai">ChatGPT (OpenAI)</option><option value="gemini">Gemini (Google)</option><option value="mistral">Mistral</option><option value="openrouter">OpenRouter (tous les modèles)</option><option value="deepseek">DeepSeek</option><option value="xai">Grok (xAI)</option><option value="groq">Groq</option></select></label>
@@ -814,6 +928,12 @@ html.lang-la [data-v="co"],html.lang-la #dicBox,html.lang-zh [data-v="co"],html.
       <div class="row" style="gap:8px"><button type="button" id="aiTest">Tester la clé</button><button type="button" id="aiDel">Effacer la clé</button></div>
       <p class="small" id="aiMsg" aria-live="polite"></p>
     </div></section>
+  <section data-t="ia"><h3>Ton de l'IA</h3><div class="tabs" id="setAiTone"><button type="button" data-v="neutre">Neutre</button><button type="button" data-v="encourageant">Encourageant</button><button type="button" data-v="strict">Exigeant</button><button type="button" data-v="humour">Humoristique</button></div>
+    <p class="small">S'applique aux explications, corrections et bilans de l'IA (questions, saynètes, corrections, conversation).</p></section>
+  <section data-t="ia"><h3>Longueur des explications</h3><div class="tabs" id="setAiLen"><button type="button" data-v="concis">Courtes</button><button type="button" data-v="normal">Normales</button><button type="button" data-v="detail">Détaillées</button></div></section>
+  <section data-t="ia"><h3>Historique de l'IA</h3><p class="small" id="setAiHist"></p><div class="row"><button type="button" id="setAiClr">Effacer l'historique des questions, saynètes et conversations</button></div></section>
+  </div></div>
+  <div class="set-foot"><button type="button" id="setReset">Remettre les réglages par défaut</button><button type="button" id="setOnb">Revoir l'écran de bienvenue</button></div>
 </aside>
 <header class="band"><div class="wrap">
   <h1>Quiz d'allemand</h1>
@@ -859,6 +979,7 @@ html.lang-la [data-v="co"],html.lang-la #dicBox,html.lang-zh [data-v="co"],html.
     <div class="subnav right" id="sub-ia" hidden>
       <button type="button" data-v="conversation">Conversation</button>
       <button type="button" data-v="questions">Poser une question</button>
+      <button type="button" data-v="saynetes">Saynètes</button>
       <button type="button" data-v="outils-ia">Correction, exercices, traducteur</button>
       <button type="button" data-v="photo">Photo : liste et copie</button>
       <button type="button" data-v="journal">Mon journal</button>
@@ -1152,6 +1273,15 @@ ensoleillé = sonnig</textarea></label>
     <div class="qa-sug" id="qaSug"></div></div>
   <div id="qaOut"></div>
   <div id="qaLog"></div>
+</section>
+
+<section class="view" id="v-saynetes" data-mode="spec">
+  <div class="rbox"><h3>Saynètes</h3>
+    <p class="small" style="margin:0">L'IA écrit une petite scène de dialogue et tu règles tout : la situation, les personnages, le niveau, le ton, la longueur, les mots à placer. Tu peux rester spectateur et lire la scène, ou entrer dedans : tu joues un personnage et l'IA joue les autres.</p>
+    <div id="skKey" hidden><p class="small" style="margin:0">Pour créer des saynètes, ajoute la clé d'API de ton IA dans les Paramètres. Elle reste sur ton appareil.</p><div class="row"><button type="button" class="prim" id="skKeyBtn">Ouvrir les paramètres</button></div></div>
+    <div id="skForm"></div></div>
+  <div id="skScene"></div>
+  <div id="skLog"></div>
 </section>
 
 <section class="view" id="v-sauvegarde"><div class="rbox">
@@ -13272,16 +13402,17 @@ const ART=window.LEN?(LEN.artRe||/^(the|a|an|to|le|la|les|un|une)\s+|^l'\s*/):/^
 const strip=s=>s.replace(ART,'').trim();
 const lev=(a,b)=>{const m=a.length,n=b.length;let p=Array.from({length:n+1},(_,j)=>j);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[n]};
 const alts=a=>a.split(/\s+\/\s+|\s*\|\s*/).map(x=>x.trim()).filter(Boolean);
+const lcs=s=>String(s).toLowerCase().normalize('NFC').replace(/[’`]/g,"'").replace(/[.,!?;:«»"()¿¡]/g,' ').replace(/\s+/g,' ').trim();
 function check(input,answer){
   const u=norm(input);if(!u)return{r:'ko'};
   let best={r:'ko'};
   for(const al of alts(answer)){
     for(const v of new Set([al,al.replace(/\(.*?\)/g,'')])){
       const n=norm(v);
-      if(u===n)return{r:'ok',al};
+      if(u===n){if(S.acc==='strict'&&!ZH&&lcs(input)!==lcs(v)&&lcs(input)!==lcs(al)){if(best.r==='ko'||best.r==='art')best={r:'acc',al};continue}return{r:'ok',al}}
       if(ZH&&(u.replace(/[\s'-]/g,'')===n.replace(/[\s'-]/g,'')||(/\(/.test(al)&&u===norm(al.replace(/^[^(]*\(([^,)]+).*$/,'$1')).replace(/\s/g,''))))return{r:'ok',al};
-      if(strip(u)===strip(n)){if(ART.test(n)&&!ART.test(u)){if(best.r==='ko')best={r:'art',al}}else return{r:'ok',al};continue}
-      const tol=n.length>8?2:n.length>3?1:0;
+      if(strip(u)===strip(n)){if(ART.test(n)&&!ART.test(u)){if(best.r==='ko')best={r:'art',al}}else{if(S.acc==='strict'&&!ZH&&strip(lcs(input))!==strip(lcs(v))&&strip(lcs(input))!==strip(lcs(al))){if(best.r==='ko'||best.r==='art')best={r:'acc',al};continue}return{r:'ok',al}}continue}
+      const tol=S.typo==='lax'?(n.length>11?3:n.length>6?2:n.length>2?1:0):(n.length>8?2:n.length>3?1:0);
       if(tol&&lev(u,n)<=tol&&best.r!=='typo')best={r:'typo',al};
     }
   }
@@ -27528,8 +27659,9 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random
 function title(){const t=all().filter(d=>S.sel.includes(d.id));return t.length===1?t[0].title:t.length+' thèmes'}
 function start(list,ttl){
   let cards=list;
-  if(!cards){const p=pool();cards=shuffle(p.cards);if(S.len>0)cards=cards.slice(0,S.len)}
-  else cards=shuffle(cards.slice());
+  const mix=a=>S.ord==='list'?a:shuffle(a);
+  if(!cards){const p=pool();cards=mix(p.cards.slice());if(S.len>0)cards=cards.slice(0,S.len)}
+  else cards=mix(cards.slice());
   if(ttl&&S.len>0)cards=cards.slice(0,S.len);
   $('play').style.display='flex';$('end').style.display='none';
   if(!cards.length){
@@ -27540,6 +27672,7 @@ function start(list,ttl){
   }
   $('ans').disabled=$('go').disabled=false;
   const m=mode();
+  if(Q)clearTimeout(Q.tm);
   Q={cards:cards.map(c=>({c,rev:m==='t'&&(S.dir===2?Math.random()<.5:S.dir===1)})),i:0,ok:0,miss:[],shown:false,title:ttl||title(),m};
   show();
 }
@@ -27553,9 +27686,15 @@ function show(){
   [...$('artb').children].forEach(b=>{b.disabled=false;b.classList.remove('main')});
   if(m==='g'){$('askLbl').textContent='Quel article ?';$('q').innerHTML=esc(n.w)+'<small>'+esc(c.q)+'</small>';$('hint').textContent=''}
   else if(m==='p'){$('askLbl').textContent='Donne le pluriel';$('q').innerHTML=esc(n.full)+'<small>'+esc(c.q)+'</small>';$('hint').textContent=''}
-  else{$('askLbl').textContent=it.rev?'Traduis en français':'Traduis en allemand';$('q').textContent=it.rev?c.a:c.q;$('hint').textContent=c.hint&&!it.rev?'Indice : '+c.hint:''}
+  else{$('askLbl').textContent=it.rev?'Traduis en français':'Traduis en allemand';$('q').textContent=it.rev?c.a:c.q;$('hint').textContent=c.hint&&!it.rev&&S.hints!=='off'?'Indice : '+c.hint:''}
+  if(it.rep)$('askLbl').textContent+=' (encore une fois)';
   $('ans').value='';$('fb').className='fb';$('fb').innerHTML='';
-  $('go').textContent='Valider';Q.shown=false;
+  $('go').textContent='Valider';Q.shown=false;Q.timeUp=false;
+  clearInterval(Q.ti);let tm=$('tmr');if(!tm){tm=document.createElement('span');tm.id='tmr';tm.className='tmr';$('count').parentNode.insertBefore(tm,$('count'))}
+  tm.textContent='';tm.classList.remove('low');const TL=+S.tmr||0;
+  if(TL>0){const q0=Q;q0.left=TL;tm.textContent=TL+' s';q0.ti=setInterval(()=>{if(Q!==q0||q0.shown){clearInterval(q0.ti);return}if(!$('v-vocabulaire').classList.contains('on')||document.hidden)return;
+    q0.left--;tm.textContent=Math.max(0,q0.left)+' s';tm.classList.toggle('low',q0.left<=5);if(q0.left<=0){clearInterval(q0.ti);q0.timeUp=true;validate(true)}},1000)}
+  if(S.sayq==='on'&&m==='t'&&it.rev)speak(c.a);
   $('card').classList.remove('pop');void $('card').offsetWidth;$('card').classList.add('pop');
   (m==='g'?$('artb').children[0]:$('ans')).focus({preventScroll:true});
   live();
@@ -27566,8 +27705,8 @@ function validate(skip,pick,auto){
   const it=Q.cards[Q.i],m=Q.m,n=nounOf(it.c);
   const target=m==='g'?n.full:m==='p'?plOf(it.c):it.rev?it.c.q:it.c.a;
   const res=skip?{r:'ko'}:m==='g'?{r:pick===n.art?'ok':'ko'}:check($('ans').value,target);
-  const ok=res.r==='ok'||res.r==='typo'||(res.r==='art'&&(!S.art||m==='p'));
-  const fb=$('fb');
+  const ok=res.r==='ok'||(res.r==='typo'&&S.typo!=='strict')||(res.r==='art'&&(!S.art||m==='p'));
+  const fb=$('fb');beep(ok);clearInterval(Q.ti);
   if(ok){
     Q.ok++;
     let m2='<b>Richtig !</b>';
@@ -27577,13 +27716,15 @@ function validate(skip,pick,auto){
     else if(alts(target).length>1)m2+=' Réponse complète : '+esc(target);
     fb.innerHTML=m2+extraHTML(it.c);fb.className='fb ok';
   }else{
-    Q.miss.push(it.c);
-    let m2=res.r==='art'?'<b>Presque !</b> N\'oublie pas l\'article : <b>'+esc(res.al)+'</b>':'<b>Faux.</b> '+(m==='g'?'C\'est':'La réponse :')+' <b>'+esc(target)+'</b>';
-    if(m!=='g'&&!skip&&$('ans').value.trim())m2+='<br><button type="button" class="over" id="over">J\'avais bon, compte-le</button>';
+    if(!it.rep)Q.miss.push(it.c);
+    if(S.rep==='on'&&!it.rep)Q.cards.splice(Math.min(Q.i+5,Q.cards.length),0,{c:it.c,rev:it.rev,rep:1});
+    let m2=res.r==='acc'?'<b>Presque !</b> Attention aux accents et aux lettres spéciales : on écrit <b>'+esc(res.al)+'</b>':res.r==='art'?'<b>Presque !</b> N\'oublie pas l\'article : <b>'+esc(res.al)+'</b>':res.r==='typo'?'<b>Presque !</b> Petite faute : on écrit <b>'+esc(res.al)+'</b>':'<b>Faux.</b> '+(m==='g'?'C\'est':'La réponse :')+' <b>'+esc(target)+'</b>';
+    if(skip&&!$('ans').value.trim()&&Q.timeUp)m2='<b>Temps écoulé.</b> La réponse : <b>'+esc(target)+'</b>';
+    if(m!=='g'&&!skip&&!it.rep&&$('ans').value.trim())m2+='<br><button type="button" class="over" id="over">J\'avais bon, compte-le</button>';
     fb.innerHTML=m2+extraHTML(it.c);fb.className='fb ko';
   }
   const prev=S.stats[key(it.c)]?Object.assign({},S.stats[key(it.c)]):null;
-  record(it.c,ok);updPool();
+  if(!it.rep)record(it.c,ok);updPool();
   if(m==='g')[...$('artb').children].forEach(b=>{b.disabled=true;if(b.dataset.a===n.art)b.classList.add('main')});
   const cd=$('card');cd.classList.remove('good','bad','pop');void cd.offsetWidth;cd.classList.add(ok?'good':'bad');
   Q.shown=true;
@@ -27591,12 +27732,16 @@ function validate(skip,pick,auto){
   $('go').textContent=Q.i+1<Q.cards.length?'Suivant':'Voir le score';
   const o=$('over');if(o)o.onclick=()=>{Q.ok++;Q.miss.pop();if(prev)S.stats[key(it.c)]=prev;else delete S.stats[key(it.c)];
     const dd=(S.days||{})[today()];if(dd)dd.n--;record(it.c,true);fb.innerHTML='<b>D\'accord, compté juste.</b>'+extraHTML(it.c);fb.className='fb ok';addExplain(it.c);live();updPool();$('go').focus()};
+  const sp=(m==='t'&&it.rev)?it.c.a:target;
+  if(S.voice==='auto')speak(sp);
   if(auto)return;
+  if(S.voice==='btn'||S.voice==='auto'){fb.insertAdjacentHTML('beforeend','<div class="row"><button type="button" id="say">Écouter</button></div>');const sb=$('say');if(sb)sb.onclick=()=>speak(sp)}
+  clearTimeout(Q.tm);if(ok&&+S.adv>0){const ix=Q.i;Q.tm=setTimeout(()=>{if(Q&&Q.shown&&Q.i===ix)next()},+S.adv*1000)}
   addExplain(it.c);
   live();
   $('go').focus({preventScroll:true});
 }
-function next(){Q.i++;Q.i<Q.cards.length?show():finish()}
+function next(){clearTimeout(Q.tm);clearInterval(Q.ti);Q.i++;Q.i<Q.cards.length?show():finish()}
 /* réglage « Passer dès que c'est juste » : vérifie à chaque frappe, enchaîne seulement si c'est exactement bon */
 $('ans').addEventListener('input',()=>{if(S.autoNext!=='1'||!Q||Q.shown||Q.m==='g')return;
   const it=Q.cards[Q.i],target=Q.m==='p'?plOf(it.c):it.rev?it.c.q:it.c.a,res=check($('ans').value,target);
@@ -27761,9 +27906,12 @@ let AI={};try{AI=JSON.parse(localStorage.getItem('quizDE2-ai')||'{}')||{}}catch(
 if(['gpt-4o-mini','gemini-2.5-flash','gemini-2.0-flash','openai/gpt-4o-mini','gpt-4o','gemini-1.5-flash'].includes(AI.model))AI.model='';/* old defaults: use the current ones */
 const saveAI=()=>{try{localStorage.setItem('quizDE2-ai',JSON.stringify(AI))}catch(e){}};
 const aiReady=()=>!!(AI.prov&&AI.key);
+function aiStyle(){const t={encourageant:'Ton chaleureux et encourageant.',strict:'Ton exigeant et direct, sans flatterie.',humour:'Ton léger, avec une pointe d\'humour.'}[S.aiTone]||'',
+  l={concis:'Explications les plus courtes possible.',detail:'Explications détaillées, avec des exemples.'}[S.aiLen]||'';
+  return t||l?'Style des explications, corrections et bilans destinés à l\'élève : '+[t,l].filter(Boolean).join(' ')+' Ne change jamais le format demandé (JSON, liste, tableau) ni la langue demandée.\n':''}
 async function callAI(prompt,o={}){
   if(window.LEN){prompt=LX(prompt);if(o.system){o=Object.assign({},o);o.system=LX(o.system)}}
-  const p=AI.prov,k=AI.key,m=aiModelNow(),sys=(o.system?o.system+'\n':'')+'N\'utilise jamais d\'emojis.',im=o.image;let url,h={'content-type':'application/json'},body,pick;
+  const p=AI.prov,k=AI.key,m=aiModelNow(),sys=(o.system?o.system+'\n':'')+aiStyle()+'N\'utilise jamais d\'emojis.',im=o.image;let url,h={'content-type':'application/json'},body,pick;
   let msgs=o.msgs||[{role:'user',content:prompt}];
   if(im)msgs=[{role:'user',content:p==='anthropic'?[{type:'image',source:{type:'base64',media_type:im.mime,data:im.b64}},{type:'text',text:prompt}]
     :p==='gemini'?prompt:[{type:'text',text:prompt},{type:'image_url',image_url:{url:'data:'+im.mime+';base64,'+im.b64}}]}];
@@ -27868,7 +28016,7 @@ $('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.pr
 $('chatSug').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)chatSay(b.textContent)});
 $('chatLog').addEventListener('click',e=>{const t=e.target.closest('.ctr');if(t)t.classList.toggle('show')});
 $('chatNew').onclick=()=>{if(chatBusy)return;if(CH.msgs.length&&!confirm('Effacer cette conversation ?'))return;CH.msgs=[];saveCH();$('chatErr').textContent='';renderChat()};
-$('chatKeyBtn').onclick=()=>openSet(true);
+$('chatKeyBtn').onclick=()=>openSet(true,'ia');
 $('cReset').onclick=()=>{CH.cfg={...CDEF};saveCH();fillChatCfg();renderChat()};
 $('chatCfgBtn').onclick=()=>{const c=$('chatCfg').classList.toggle('closed');$('chatCfgBtn').setAttribute('aria-expanded',String(!c))};
 if(matchMedia('(max-width:820px)').matches){$('chatCfg').classList.add('closed');$('chatCfgBtn').setAttribute('aria-expanded','false')}
@@ -28041,6 +28189,13 @@ function applySettings(){
   const th=S.theme||'auto',hr=new Date().getHours();
   if(th==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',th==='night'?(hr>=20||hr<7?'dark':'light'):th);
   r.classList.toggle('big',S.big==='big');pressed('setBig',S.big||'normal');pressed('setAuto',S.autoNext||'0');pressed('setFactL',S.factL||'fr');
+  r.classList.toggle('w-narrow',S.wide==='narrow');r.classList.toggle('w-wide',S.wide==='wide');r.classList.toggle('lh-tight',S.lh==='tight');r.classList.toggle('lh-loose',S.lh==='loose');r.classList.toggle('hc',S.hc==='1');
+  ['seance','express','defi','erreurs','mot','fait'].forEach(k=>r.classList.toggle('hmh-'+k,(S.hmHide||[]).includes(k)));
+  r.classList.toggle('r-sq',S.rad==='sq');r.classList.toggle('r-rd',S.rad==='rd');r.classList.toggle('dens-c',S.dens==='c');r.classList.toggle('dens-a',S.dens==='a');
+  r.classList.toggle('noshd',S.shd==='off');r.classList.toggle('nopill',S.pill==='off');r.classList.toggle('nohello',S.hello==='off');r.classList.toggle('noring',S.ring==='off');
+  [['setRad',S.rad||'normal'],['setDens',S.dens||'normal'],['setShd',S.shd||'on'],['setPill',S.pill||'on'],['setAcc',S.acc||'tol'],['setOrd',S.ord||'rand'],['setRep',S.rep||'off'],['setTmr',String(S.tmr||'0')],['setStart',S.start||'accueil'],['setHello',S.hello||'on'],['setRing',S.ring||'on'],['setVol',String(S.vol||'1')],['setWave',S.wave||'sine'],['setPitch',String(S.pitch||'1')],['setSayq',S.sayq||'off'],['setAiTone',S.aiTone||'neutre'],['setAiLen',S.aiLen||'normal']].forEach(([i,v])=>pressed(i,v));
+  [['setWide',S.wide||'normal'],['setLh',S.lh||'normal'],['setHc',S.hc||'0'],['setTypo',S.typo||'normal'],['setHints',S.hints||'on'],['setAdv',String(S.adv||'0')],['setGoal',String(S.goal||20)],['setConf',S.conf||'on'],['setSnd',S.snd||'off'],['setVoice',S.voice||'off'],['setRate',String(S.rate||'0.9')]].forEach(([i,v])=>pressed(i,v));
+  [...$('setHm').children].forEach(b=>b.setAttribute('aria-pressed',String(!(S.hmHide||[]).includes(b.dataset.h))));
   loadFont(f);r.style.setProperty('--fb','"'+f.b+'",system-ui,sans-serif');r.style.setProperty('--ft','"'+f.t+'",system-ui,sans-serif');r.style.setProperty('--fs',f.fs||'100%');
   r.style.zoom='';
   const a=S.anim||'on';r.classList.toggle('noanim',a==='off');r.classList.toggle('fx',a==='fx'||a==='max');r.classList.toggle('max',a==='max');
@@ -28056,7 +28211,7 @@ $('setFont').innerHTML=FONTS.map(f=>'<button type="button" data-f="'+f.id+'" sty
 /* other fonts are only downloaded when the settings panel is opened (to preview them) */
 $('setFont').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.font=b.dataset.f;applySettings();save()});
 setInterval(()=>{if(S.theme==='night')applySettings()},600000);
-[['setTheme','theme'],['setBg','bg'],['setAnim','anim'],['setBig','big'],['setStyle','style'],['setBlur','blur'],['setAuto','autoNext'],['setFactL','factL']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+[['setTheme','theme'],['setBg','bg'],['setAnim','anim'],['setBig','big'],['setStyle','style'],['setBlur','blur'],['setAuto','autoNext'],['setFactL','factL'],['setWide','wide'],['setLh','lh'],['setHc','hc'],['setTypo','typo'],['setHints','hints'],['setAdv','adv'],['setConf','conf'],['setSnd','snd'],['setVoice','voice'],['setRate','rate'],['setRad','rad'],['setDens','dens'],['setShd','shd'],['setPill','pill'],['setAcc','acc'],['setOrd','ord'],['setRep','rep'],['setTmr','tmr'],['setStart','start'],['setHello','hello'],['setRing','ring'],['setVol','vol'],['setWave','wave'],['setPitch','pitch'],['setSayq','sayq'],['setAiTone','aiTone'],['setAiLen','aiLen']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   S[k]=b.dataset.v;applySettings();if(k==='bg')setColor(S.color);save()}));
 
 $('setVeil').addEventListener('input',e=>{S.veil=+e.target.value;applySettings()});$('setVeil').addEventListener('change',save);
@@ -28064,9 +28219,42 @@ $('setPh').innerHTML=[['auto','Selon la couleur'],['day','Une par jour'],['slide
   PHOTOS.map(([id,n])=>'<button type="button" class="phb" data-p="'+id+'" title="'+n+'"><img src="bg-'+id+'.jpg" alt="" loading="lazy"><span>'+n+'</span></button>').join('');
 $('setPh').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.photo=b.dataset.p;S.bg='photo';applySettings();setColor(S.color);save()});
 {const pc=PHOTOS.filter(p=>p[2]);$('phCred').textContent=pc.length?'Photos de fond (Unsplash) : '+pc.map(p=>p[1]+' par '+p[2]).join(', ')+'. Les 9 premières couleurs ont aussi leur photo.':'Photos de fond : Unsplash. Une photo par couleur.'}
-$('setReset').onclick=()=>{['theme','bg','font','zoom','anim','big','style','veil','blur','photo','autoNext','factL'].forEach(k=>delete S[k]);applySettings();setColor('or');save()};
+$('setReset').onclick=()=>{['theme','bg','font','zoom','anim','big','style','veil','blur','photo','autoNext','factL','wide','lh','hc','typo','hints','adv','conf','hmHide','snd','voice','rate','rad','dens','shd','pill','acc','ord','rep','tmr','start','hello','ring','vol','wave','vname','pitch','sayq','aiTone','aiLen'].forEach(k=>delete S[k]);voicesFill();applySettings();setColor('or');save()};
 let setLast=null;
-function openSet(o){const p=$('settings'),bk=$('setBack');$('gear').setAttribute('aria-expanded',String(o));
+/* onglets des réglages (à gauche) */
+function setTabGo(t,focus){const p=$('settings');window.__setTab=t;
+  p.querySelectorAll('.set-main>section').forEach(s=>s.classList.toggle('toff',s.dataset.t!==t));
+  p.querySelectorAll('#setRail button').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;if(on&&focus)b.focus()});p.scrollTop=0}
+$('setRail').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setTabGo(b.dataset.t)});
+$('setRail').addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const bs=[...$('setRail').children],i=bs.findIndex(b=>b.getAttribute('aria-selected')==='true');
+  setTabGo(bs[(i+(e.key==='ArrowDown'?1:bs.length-1))%bs.length].dataset.t,true)});
+setTabGo('app');
+/* réglages v4.8 : sons, voix, objectif, cartes de l'accueil */
+const TTSL={de:'de-DE',en:'en-GB',es:'es-ES',la:'it-IT',zh:'zh-CN'},LGK=()=>window.LEN?LEN.lang:'de';
+function ttsText(t){t=String(t||'');if(LGK()==='zh'){const m=t.match(/\(([^,)]*[㐀-鿿][^,)]*),/);if(m)return m[1].trim();const h=t.match(/[㐀-鿿]+/);if(h)return h[0]}
+  return t.split(' / ')[0].replace(/\s*\([^)]*\)/g,'').trim()}
+function mkU(tx){const u=new SpeechSynthesisUtterance(tx);u.lang=TTSL[LGK()]||'de-DE';u.rate=parseFloat(S.rate)||.9;u.pitch=parseFloat(S.pitch)||1;
+  try{if(S.vname&&speechSynthesis.getVoices){const v=speechSynthesis.getVoices().find(x=>x.name===S.vname);if(v){u.voice=v;u.lang=v.lang}}}catch(e){}return u}
+function speak(t,raw){try{const tx=raw?String(t||'').trim():ttsText(t);if(!tx||!window.speechSynthesis)return;const u=mkU(tx);speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function voicesFill(){const sel=$('setVname');if(!sel)return;let vs=[];try{if(window.speechSynthesis&&speechSynthesis.getVoices)vs=speechSynthesis.getVoices()||[]}catch(e){}
+  const pre=(TTSL[LGK()]||'de-DE').slice(0,2).toLowerCase();vs=vs.filter(v=>String(v.lang).toLowerCase().replace('_','-').startsWith(pre));
+  sel.innerHTML='<option value="">Automatique</option>'+vs.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name)+' ('+esc(v.lang)+')</option>').join('');
+  sel.value=vs.some(v=>v.name===S.vname)?S.vname:'';
+  $('setVinfo').textContent=vs.length?'Les voix viennent de ton appareil. « Automatique » laisse le téléphone choisir.':'Aucune voix de cette langue n\'a été trouvée sur cet appareil : la lecture à voix haute risque de rester muette.'}
+$('setVname').addEventListener('change',e=>{S.vname=e.target.value;if(!S.vname)delete S.vname;save()});
+try{if(window.speechSynthesis)speechSynthesis.addEventListener('voiceschanged',voicesFill)}catch(e){}
+$('setAiClr').onclick=()=>{const b=$('setAiClr');if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Confirmer : tout effacer ?';setTimeout(()=>{delete b.dataset.sure;b.textContent='Effacer l\'historique des questions, saynètes et conversations'},4000);return}
+  delete b.dataset.sure;S.qa=[];S.skh=[];try{CH.msgs=[];saveCH()}catch(e){}save();try{qaRender();skLogRender()}catch(e){}aiHistInfo();b.textContent='Historique effacé'};
+function aiHistInfo(){const n=(S.qa||[]).length,m=(S.skh||[]).length,c=(typeof CH!=='undefined'&&CH.msgs?CH.msgs.length:0);$('setAiHist').textContent='Gardé sur cet appareil : '+n+' question'+(n>1?'s':'')+', '+m+' saynète'+(m>1?'s':'')+', '+c+' message'+(c>1?'s':'')+' de conversation.'}
+function beep(ok){if(S.snd!=='on')return;try{const A=window.__ac||(window.__ac=new(window.AudioContext||window.webkitAudioContext)()),t=A.currentTime;
+  (ok?[[660,0],[880,.09]]:[[220,0],[165,.13]]).forEach(([f,d])=>{const o=A.createOscillator(),g=A.createGain();o.type=S.wave||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(Math.min(.9,.18*(parseFloat(S.vol)||1)*(S.wave==='square'?.6:1)),t+d+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d+.17);o.connect(g);g.connect(A.destination);o.start(t+d);o.stop(t+d+.2)})}catch(e){}}
+$('setSnd').addEventListener('click',e=>{if(e.target.closest('button')&&S.snd==='on')setTimeout(()=>beep(true),30)});
+$('setSay').onclick=()=>{const SM={de:'Guten Tag',en:'Hello',es:'Hola',la:'Salve',zh:'你好'};speak(SM[LGK()]||'Hello')};
+$('setGoal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.goal=+b.dataset.v;save();try{updPill()}catch(x){}try{if($('v-accueil').classList.contains('on'))renderHome()}catch(x){}applySettings()});
+$('setHm').addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;const a=new Set(S.hmHide||[]),k=b.dataset.h;if(a.has(k))a.delete(k);else a.add(k);S.hmHide=[...a];applySettings();save()});
+function openSet(o,tab){const p=$('settings'),bk=$('setBack');$('gear').setAttribute('aria-expanded',String(o));
+  if(o&&tab)setTabGo(tab);
+  if(o){voicesFill();aiHistInfo()}
   if(o){FONTS.forEach(loadFont);setLast=document.activeElement;bk.hidden=false;requestAnimationFrame(()=>{bk.classList.add('on');p.classList.add('on')});setTimeout(()=>$('setX').focus(),50)}
   else{bk.classList.remove('on');p.classList.remove('on');setTimeout(()=>{bk.hidden=true},300);if(setLast)setLast.focus()}}
 $('gear').onclick=()=>openSet(true);$('setX').onclick=()=>openSet(false);$('setBack').onclick=()=>openSet(false);
@@ -28330,7 +28518,7 @@ if(window.LEN)for(const k in LEN.tv)if(TV[k])TV[k].side=TV[k].name=LEN.tv[k];
 
 function rmo(){const r=document.documentElement;return r.classList.contains('noanim')||(matchMedia('(prefers-reduced-motion: reduce)').matches&&!r.classList.contains('fx'))}
 function confetti(){
-  if(rmo())return;
+  if(S.conf==='off'||rmo())return;
   const cs=[getComputedStyle(document.documentElement).getPropertyValue('--gold').trim()||'#ffce00','#dd0000','#111111','#ffffff','#ffce00'];
   for(let i=0;i<80;i++){const d=document.createElement('i');d.className='conf';d.style.left=(Math.random()*100)+'vw';d.style.background=cs[i%cs.length];
     d.style.animationDuration=(1.8+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.5)+'s';d.style.width=(6+Math.random()*8)+'px';
@@ -28516,7 +28704,7 @@ function bestStreak(){const ks=Object.keys(S.days||{}).filter(k=>S.days[k].n).so
 const goal=()=>S.goal||20;
 function updPill(){const n=((S.days||{})[today()]||{}).n||0,p=$('dpill');if(!p)return;
   p.textContent='Série '+streak()+' · '+Math.min(n,goal())+'/'+goal();p.classList.toggle('done',n>=goal())}
-const gameDone=ok=>{trackDay(ok);save()};
+const gameDone=ok=>{trackDay(ok);beep(!!ok);save()};
 
 /* ---------- Ma progression ---------- */
 const deckCat=()=>{const m={};all().forEach(d=>m[d.id]=d.cat||'Mes listes');return m};
@@ -28645,7 +28833,7 @@ if(window.LEN){GRAM.length=0;(LEN.gram||['le present simple et le present contin
 let OI='corr';
 function oiRender(t){if(t)OI=t;[...$('oiTabs').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.o===OI)));
   $('oiKey').innerHTML=aiReady()?'Ton IA ('+esc(AI.prov)+') répond au niveau choisi.':'Ajoute d\'abord la clé d\'API de ton IA dans les <button type="button" class="chip" id="oiSet">Paramètres</button>.';
-  const s=$('oiSet');if(s)s.onclick=()=>openSet(true);
+  const s=$('oiSet');if(s)s.onclick=()=>openSet(true,'ia');
   const box=$('oiBox'),lv='<label>Niveau <select id="oiL">'+LVL_OPT()+'</select></label>';
   if(OI==='corr')box.innerHTML='<h3>Corriger un texte</h3><p class="small">Colle ou écris un petit texte en allemand. L\'IA corrige les fautes, les explique et donne une note.</p><textarea id="oiT" placeholder="Ex. : Letzte Wochenende ich bin mit meine Freunde ins Kino gegangen…"></textarea><div class="row">'+lv+'</div><button type="button" class="prim" id="oiGo">Corriger</button><div id="oiOut"></div>';
   if(OI==='err')box.innerHTML='<h3>Exercices sur mes erreurs</h3><p class="small">L\'IA prend les mots que tu rates le plus et crée des phrases à trous avec.</p><div class="row">'+lv+'<label>Nombre <select id="oiN"><option>5</option><option selected>8</option><option>12</option></select></label></div><button type="button" class="prim" id="oiGo">Créer les exercices</button><div id="oiOut"></div>';
@@ -30012,7 +30200,164 @@ $('qaGo').onclick=qaAsk;
 $('qaIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();qaAsk()}});
 $('qaNew').onclick=()=>{QA_T=[];$('qaIn').value='';qaRender();$('qaIn').focus()};
 $('qaSug').addEventListener('click',e=>{const b=e.target.closest('button[data-s]');if(!b)return;$('qaIn').value=b.dataset.s;qaAsk()});
-$('qaKeyBtn').onclick=()=>openSet(true);
+$('qaKeyBtn').onclick=()=>openSet(true,'ia');
+
+/* ---------- v4.9 : Saynètes (spectateur ou acteur) ---------- */
+const SKD={sit:'',n:'2',pers:'',mode:'spec',me:'',niv:'A2',ton:'naturel',reg:'auto',len:'m',rev:'all',tr:'click',py:'on',voc:'',gram:'',cor:'each'};
+const SKO={mode:[['spec','Je regarde'],['act','Je joue un rôle']],n:[['2','2'],['3','3'],['4','4']],niv:['A1','A2','B1','B2','C1','C2'].map(x=>[x,x]),
+  ton:[['naturel','Naturel'],['drole','Drôle'],['formel','Formel'],['tendu','Tendu'],['absurde','Absurde']],reg:[['auto','Au choix de l\'IA'],['tu','Tutoiement'],['vous','Vouvoiement']],
+  len:[['s','Courte'],['m','Moyenne'],['l','Longue']],rev:[['all','Toute la scène'],['step','Une réplique à la fois']],tr:[['show','Visible'],['click','Au clic'],['hide','Cachée']],
+  py:[['on','Visible'],['off','Caché']],cor:[['each','Après chaque réplique'],['end','À la fin'],['none','Aucune']]};
+const SKT={naturel:'naturel, comme dans la vraie vie',drole:'drôle, avec un petit malentendu amusant',formel:'formel et poli',tendu:'tendu : les personnages ne sont pas d\'accord',absurde:'absurde et décalé'};
+const SKS=['Au restaurant, le client change trois fois de commande','À la gare, le train est annulé','Chez le médecin, un élève a mal partout avant un contrôle','Dans un magasin de vêtements, rien n\'est à la bonne taille','À l\'aéroport, la valise a disparu','Premier jour dans une nouvelle classe','Réserver une chambre d\'hôtel pour un week-end','Deux amis organisent une fête surprise','Au marché, on négocie le prix d\'un cadeau','Perdu en ville, on demande son chemin'];
+const SKCOL=['#2563eb','#db2777','#059669','#d97706'];
+let SN=null,skTm=0;
+const skC=()=>Object.assign({},SKD,S.skc||{});
+const skSet=(k,v)=>{S.skc=S.skc||{};S.skc[k]=v;save()};
+const skLg=()=>window.LEN?LEN.name:'allemand';
+const skCol=n=>{const ps=(SN&&SN.scene&&SN.scene.persos)||[],i=ps.findIndex(p=>p.nom===n);return SKCOL[(i<0?0:i)%4]};
+function skTg(k,lab,note,cls){const c=skC();return'<div class="sk-f'+(cls?' '+cls:'')+'"><p class="sk-lb">'+lab+'</p><div class="tabs sk-tg" data-k="'+k+'">'+SKO[k].map(([v,t])=>'<button type="button" data-v="'+v+'" aria-pressed="'+(c[k]===v)+'">'+t+'</button>').join('')+'</div>'+(note?'<p class="small" style="margin:0">'+note+'</p>':'')+'</div>'}
+function skFormHTML(){const c=skC(),tx=(id,k,lab,ph,cls)=>'<div class="sk-f'+(cls?' '+cls:'')+'"><p class="sk-lb">'+lab+'</p><input type="text" id="'+id+'" value="'+esc(c[k])+'" placeholder="'+esc(ph)+'" autocomplete="off"></div>';
+  return'<details id="skDet" open><summary><b>Réglages de la saynète</b></summary><div class="sk-form">'+
+  '<div class="sk-f"><p class="sk-lb">Situation</p><textarea id="skSit" style="min-height:70px" placeholder="Ex. : '+esc(SKS[0])+'">'+esc(c.sit)+'</textarea><div class="qa-sug" id="skSug"></div><p class="small" style="margin:0">Laisse vide pour que l\'IA choisisse.</p></div>'+
+  skTg('mode','Ton rôle','Je regarde : tu lis la scène en spectateur. Je joue un rôle : tu entres dans la scène, tu écris les répliques de ton personnage et l\'IA joue les autres.')+
+  tx('skMe','me','Mon rôle','Ex. : le client (facultatif)','sk-act')+
+  skTg('n','Nombre de personnages')+
+  tx('skPers','pers','Qui sont les personnages ?','Ex. : un serveur pressé et une cliente indécise (facultatif)')+
+  skTg('niv','Niveau','A1 : débutant, A2 : élémentaire, B1 et B2 : intermédiaire, C1 et C2 : avancé.')+skTg('ton','Ton')+skTg('reg','Tutoiement ou vouvoiement','','sk-reg')+
+  skTg('len','Longueur','Courte : environ 6 répliques (3 tours si tu joues). Moyenne : 10 répliques (5 tours). Longue : 16 répliques (8 tours).')+
+  skTg('rev','Affichage de la scène','Une réplique à la fois : tu touches « Réplique suivante » pour avancer.','sk-spec')+
+  skTg('tr','Traduction française')+(ZH?skTg('py','Pinyin'):'')+skTg('cor','Corrections pendant le jeu','Après chaque réplique : l\'IA corrige tout de suite. À la fin : tu reçois un bilan.','sk-act')+
+  tx('skVoc','voc','Mots à utiliser','Ex. : la carte, l\'addition, commander (facultatif)')+tx('skGram','gram','Point de grammaire à travailler','Ex. : le passé composé (facultatif)')+
+  '<div class="row"><button type="button" class="prim" data-sk="go">Lancer la saynète</button><button type="button" data-sk="rand">Au hasard</button><button type="button" data-sk="reset">Réglages par défaut</button></div></div></details>'}
+function skSync(){const c=skC(),v=$('v-saynetes');v.dataset.mode=c.mode;
+  v.querySelectorAll('.sk-tg').forEach(g=>[...g.children].forEach(b=>b.setAttribute('aria-pressed',String(c[g.dataset.k]===b.dataset.v))));
+  const r=v.querySelector('.sk-reg');if(r)r.style.display=['de','es','zh'].includes(LGK())?'':'none';
+  const sg=$('skSug');if(sg){const d=dayNum();sg.innerHTML=[0,1,2].map(i=>SKS[(d+i*3)%SKS.length]).map(s=>'<button type="button" data-s="'+esc(s)+'">'+esc(s)+'</button>').join('')}}
+function skFix(s){/* répare un JSON abîmé : retours à la ligne dans les textes, virgules en trop, réponse coupée */
+  let o='',st=false,es=false,stack=[];
+  for(const ch of s){
+    if(st){if(es){es=false;o+=ch;continue}
+      if(ch==='\\'){es=true;o+=ch;continue}
+      if(ch==='"'){st=false;o+=ch;continue}
+      if(ch==='\n'||ch==='\r'){o+='\\n';continue}
+      if(ch==='\t'){o+=' ';continue}
+      o+=ch;continue}
+    if(ch==='"'){st=true;o+=ch;continue}
+    if(ch==='{'||ch==='[')stack.push(ch==='{'?'}':']');
+    else if(ch==='}'||ch===']'){const t=o.replace(/\s+$/,'');if(t.endsWith(','))o=t.slice(0,-1);if(stack.length&&stack[stack.length-1]===ch)stack.pop()}
+    o+=ch}
+  if(st){if(es)o=o.slice(0,-1);o+='"'}
+  o=o.replace(/[\s,:]+$/,'');
+  if(/"[^"]*"\s*$/.test(o)&&/[{,]\s*"[^"]*"\s*$/.test(o)&&stack[stack.length-1]==='}')o=o.replace(/,?\s*"[^"]*"\s*$/,'');
+  while(stack.length){o=o.replace(/[\s,]+$/,'');o+=stack.pop()}
+  return o.replace(/,\s*([}\]])/g,'$1')}
+function skJSON(r){let s=String(r).replace(/```[a-zA-Z]*/g,'').trim();const a=s.indexOf('{');if(a<0)throw{ai:0,t:'réponse illisible',raw:s.slice(0,300)};s=s.slice(a);
+  const b=s.lastIndexOf('}'),tries=[b>0?s.slice(0,b+1):s,skFix(s),skFix(s.replace(/[“”]/g,'"'))];
+  for(const t of tries){try{const j=JSON.parse(t);if(j&&typeof j==='object')return j}catch(e){}}
+  throw{ai:0,t:'réponse illisible',raw:s.slice(0,300)}}
+async function skAI(fn){try{return await fn()}catch(e){if(e&&e.t==='réponse illisible')return await fn();throw e}}
+function skLines(a){return(Array.isArray(a)?a:[]).filter(x=>x&&x.t).map(x=>({p:String(x.p||'?').slice(0,40),t:String(x.t).slice(0,500),fr:String(x.fr||'').slice(0,500),py:String(x.py||'').slice(0,600)}))}
+function skMots(a){return(Array.isArray(a)?a:[]).filter(m=>Array.isArray(m)&&m[0]&&m[1]).slice(0,6).map(m=>[String(m[0]).slice(0,80),String(m[1]).slice(0,80)])}
+function skApplyScene(j,lines){let ps=(Array.isArray(j.persos)?j.persos:[]).map(p=>({nom:String(p&&(p.nom||p.name)||'').slice(0,40),role:String(p&&p.role||'').slice(0,80)})).filter(p=>p.nom).slice(0,4);
+  if(!ps.length)ps=[...new Set(lines.map(l=>l.p))].slice(0,4).map(n=>({nom:n,role:''}));
+  SN.scene={titre:String(j.titre||'Saynète').slice(0,90),decor:String(j.decor||'').slice(0,220),persos:ps}}
+const skRep=lg=>'{"p":"nom du personnage","t":"réplique en '+lg+(ZH?' (caractères simplifiés)':'')+'"'+(ZH?',"py":"pinyin avec tons"':'')+',"fr":"traduction française"}';
+const skWord=lg=>ZH?'["pinyin sans tons (汉字, pinyin avec tons)","français"]':'["mot ou expression en '+lg+' utile dans la scène","traduction française"]';
+function skDesc(c){const reg=c.reg==='tu'?'Les personnages se tutoient. ':c.reg==='vous'?'Les personnages se vouvoient. ':'';
+  return'Situation : '+(c.sit||'choisis une situation concrète de la vie quotidienne, amusante')+'.\nPersonnages : '+c.n+' personnages'+(c.pers?' ('+c.pers+')':'')+', avec des noms typiques du pays.\nTon : '+SKT[c.ton]+'. '+reg+'\n'+
+  (c.voc?'Mots à utiliser : '+c.voc+'.\n':'')+(c.gram?'Point de grammaire à faire apparaître plusieurs fois : '+c.gram+'.\n':'')}
+function skSpecP(c){const lg=skLg(),N={s:6,m:10,l:16}[c.len]||10;
+  return'Écris une saynète (courte scène de dialogue) en '+lg+', niveau '+c.niv+' du CECRL, pour un élève francophone de collège ou de lycée. Environ '+N+' répliques au total. Vocabulaire et grammaire adaptés au niveau, phrases naturelles, aucun emoji.\n'+skDesc(c)+
+  'Réponds UNIQUEMENT avec un JSON valide, sans texte autour : {"titre":"titre court en français","decor":"une phrase en français qui décrit le lieu et le moment","persos":[{"nom":"…","role":"rôle en français"}],"repliques":['+skRep(lg)+'],"mots":['+skWord(lg)+']}. Mets exactement 5 mots dans "mots".'}
+function skSys(c){const lg=skLg(),T={s:3,m:5,l:8}[c.len]||5,
+  cor=c.cor==='each'?'si la dernière réplique de l\'élève contient une faute, une correction courte en français avec la forme juste en '+lg+' ; sinon une chaîne vide':'toujours une chaîne vide'+(c.cor==='end'?' (note les fautes pour le bilan final)':' (pas de correction)');
+  return'Tu animes une saynète interactive en '+lg+', niveau '+c.niv+' du CECRL. Un élève francophone joue un personnage et tu joues TOUS les autres. Tu réponds TOUJOURS avec un JSON valide et rien d\'autre.\n'+
+  'Règles : répliques courtes et adaptées au niveau ; ne parle jamais à la place de l\'élève ; après tes répliques, c\'est à l\'élève de parler ; si l\'élève écrit en français ou n\'est pas compris, un personnage le fait comprendre gentiment et reformule en '+lg+' ; aucun emoji. La scène dure '+T+' tours de l\'élève.\n'+
+  'Format de chaque réponse : {"repliques":['+skRep(lg)+'],"correction":"…","suggestion":"une réplique possible pour l\'élève, en '+lg+(ZH?' (caractères simplifiés puis pinyin avec tons entre parenthèses)':'')+'","suggestion_fr":"traduction française","fin":false,"bilan":"","mots":[]}\n'+
+  '"correction" : '+cor+'.\nQuand on te le demande ou quand l\'élève a parlé '+T+' fois, termine la scène : "fin":true, "repliques" avec une dernière réplique de clôture, "bilan" = 3 ou 4 phrases en français (points forts, erreurs fréquentes à retenir), "mots" = exactement 5 mots ['+skWord(lg)+'].'}
+function skStartP(c){return'MODE ACTEUR. Voici la scène à jouer.\n'+skDesc(c)+'L\'élève joue : '+(c.me||'le personnage de ton choix (un personnage qui ne parle pas en premier)')+'.\n'+
+  'Réponds avec ce JSON de départ : {"titre":"titre court en français","decor":"une phrase en français","persos":[{"nom":"…","role":"rôle en français"}],"moi":"nom exact du personnage de l\'élève","repliques":[les répliques d\'ouverture des autres personnages jusqu\'au premier tour de l\'élève, ou [] si l\'élève parle en premier],"suggestion":"première réplique possible pour l\'élève","suggestion_fr":"traduction française","fin":false,"bilan":"","mots":[]}'}
+function skTrim(){let m=SN.msgs;if(m.length>12){let k=m.length-10;if(m[k].role!=='user')k++;m=[m[0],m[1]].concat(m.slice(k))}return m}
+function skErr(e){SN.raw=(e&&e.raw)||'';return e instanceof SyntaxError||e.t==='réponse illisible'?'La réponse de l\'IA était illisible. Réessaie.':e.t==='scène vide'?'L\'IA n\'a écrit aucune réplique. Réessaie.':aiErr(e)}
+function skSave(){if(!SN||!SN.scene||!SN.lines.length)return;const e={id:SN.id,d:today(),titre:SN.scene.titre,mode:SN.mode,niv:SN.cfg.niv,lines:SN.lines.slice(-60),mots:SN.mots,bilan:SN.bilan};
+  S.skh=S.skh||[];const i=S.skh.findIndex(x=>x.id===e.id);if(i>=0)S.skh[i]=e;else S.skh.unshift(e);S.skh=S.skh.slice(0,25);save();skLogRender()}
+async function skStart(){if(!aiReady()||(SN&&SN.busy))return;
+  S.skc=S.skc||{};S.skc.sit=$('skSit').value;S.skc.pers=$('skPers').value;S.skc.me=$('skMe').value;S.skc.voc=$('skVoc').value;S.skc.gram=$('skGram').value;save();
+  const c=skC(),T={s:3,m:5,l:8}[c.len]||5;
+  SN={id:Date.now(),cfg:c,mode:c.mode,lines:[],msgs:[],turn:0,T,scene:null,busy:true,ended:false,moi:'',mots:[],shown:1,sug:null,showSug:false,bilan:'',err:'',keep:'',nShown:0};
+  $('skDet').open=false;await skRun()}
+async function skRun(){const c=SN.cfg;SN.busy=true;SN.err='';skSceneRender();
+  try{if(SN.mode==='spec'){const j=await skAI(async()=>skJSON(await callAI(skSpecP(c),{max:6000})));SN.lines=skLines(j.repliques);if(!SN.lines.length)throw{ai:0,t:'scène vide'};skApplyScene(j,SN.lines);SN.mots=skMots(j.mots);SN.shown=1;SN.ended=true}
+    else{SN.sys=skSys(c);const p=skStartP(c);let r,j;await skAI(async()=>{r=await callAI(p,{system:SN.sys,msgs:[{role:'user',content:p}],max:3000});j=skJSON(r)});SN.lines=skLines(j.repliques);skApplyScene(j,SN.lines);
+      SN.msgs=[{role:'user',content:p},{role:'assistant',content:String(r)}];const ps=SN.scene.persos;SN.moi=String(j.moi||'');if(!ps.some(x=>x.nom===SN.moi))SN.moi=ps.length?ps[ps.length-1].nom:'Moi';
+      SN.sug=j.suggestion?{t:String(j.suggestion).slice(0,300),fr:String(j.suggestion_fr||'').slice(0,300)}:null}
+  }catch(e){SN.err=skErr(e)}
+  SN.busy=false;skSave();skSceneRender()}
+async function skSend(text,stop){if(!SN||SN.busy||SN.ended)return;let msg;
+  if(stop)msg='L\'élève veut terminer la scène maintenant. Réponds avec "fin":true, "repliques":[], un "bilan" et 5 "mots".';
+  else{SN.turn++;SN.lines.push({p:SN.moi,t:text,fr:'',py:''});msg='ÉLÈVE : '+text+'\n(tour '+SN.turn+' sur '+SN.T+(SN.turn>=SN.T?' : c\'est le dernier tour, termine la scène avec "fin":true, un "bilan" et 5 "mots"':'')+')'}
+  SN.msgs.push({role:'user',content:msg});SN.busy=true;SN.err='';SN.showSug=false;SN.keep='';skSceneRender();
+  try{let r,j;await skAI(async()=>{r=await callAI(msg,{system:SN.sys,msgs:skTrim(),max:3000});j=skJSON(r)});SN.msgs.push({role:'assistant',content:String(r)});SN.lines.push(...skLines(j.repliques));
+    const cor=String(j.correction||'').trim();if(cor&&!stop){const my=[...SN.lines].reverse().find(x=>x.p===SN.moi&&!x.fix);if(my)my.fix=cor.slice(0,400)}
+    SN.sug=j.suggestion?{t:String(j.suggestion).slice(0,300),fr:String(j.suggestion_fr||'').slice(0,300)}:null;
+    if(j.fin||stop||SN.turn>=SN.T){SN.ended=true;SN.bilan=String(j.bilan||'').slice(0,800);SN.mots=skMots(j.mots)}
+  }catch(e){SN.msgs.pop();if(!stop){SN.turn--;SN.lines.pop();SN.keep=text}SN.err=skErr(e)}
+  SN.busy=false;skSave();skSceneRender()}
+function skLineHTML(l,i){const c=SN.cfg,me=SN.mode==='act'&&l.p===SN.moi,
+  fr=l.fr?(c.tr==='show'?'<span class="sk-fr">'+esc(l.fr)+'</span>':c.tr==='click'?'<details class="sk-d"><summary>Traduction</summary><span class="sk-fr">'+esc(l.fr)+'</span></details>':''):'';
+  return'<div class="sk-l'+(me?' me':'')+'" style="--c:'+skCol(l.p)+'"><b class="sk-n">'+esc(l.p)+'</b><div class="sk-b"><span class="sk-t" lang="'+QL+'">'+esc(l.t)+'</span>'+(ZH&&l.py&&c.py!=='off'?'<span class="sk-py">'+esc(l.py)+'</span>':'')+fr+
+    (window.speechSynthesis?'<button type="button" class="sk-s" data-sk="sp" data-i="'+i+'">Écouter</button>':'')+'</div>'+(l.fix?'<div class="sk-fix"><b>Correction :</b> '+esc(l.fix)+'</div>':'')+'</div>'}
+function skSceneRender(){const el=$('skScene');if(!SN){el.innerHTML='';return}
+  const old=$('skIn'),keep=old?old.value:'',c=SN.cfg,s=SN.scene,L=SN.lines,spec=SN.mode==='spec';
+  let h='<div class="rbox sk"><h3>'+esc(s?s.titre:'Saynète')+'</h3>';
+  if(!s&&SN.busy)h+='<p class="small" style="margin:0"><span class="spin"></span>L\'IA prépare la scène…</p>';
+  if(s){if(s.decor)h+='<p class="small" style="margin:0">'+esc(s.decor)+'</p>';
+    h+='<div class="sk-ch-w">'+s.persos.map(p=>'<span class="sk-ch" style="--c:'+skCol(p.nom)+'"><b>'+esc(p.nom)+'</b>'+(p.role?' <small>'+esc(p.role)+'</small>':'')+(!spec&&SN.moi===p.nom?' <small>(toi)</small>':'')+'</span>').join('')+'</div>';
+    const n=spec&&c.rev==='step'?SN.shown:L.length;h+='<div class="sk-lines">'+L.slice(0,n).map((l,i)=>skLineHTML(l,i)).join('')+'</div>';
+    if(SN.busy)h+='<p class="small" style="margin:0"><span class="spin"></span>'+(spec?'…':'L\'IA répond…')+'</p>';
+    if(spec&&!SN.busy){const more=n<L.length;h+='<div class="row">'+(more?'<button type="button" class="prim" data-sk="next">Réplique suivante</button><button type="button" data-sk="showall">Tout afficher</button>':'')+(window.speechSynthesis?'<button type="button" data-sk="all">Tout écouter</button>':'')+'</div>'}
+    if(!spec&&!SN.busy&&!SN.ended){h+='<div class="sk-in"><textarea id="skIn" style="min-height:70px" placeholder="Ta réplique ('+esc(SN.moi)+')…"></textarea><div class="row"><button type="button" class="prim" data-sk="send">Envoyer</button>'+(SN.sug?'<button type="button" data-sk="help">Besoin d\'aide ?</button>':'')+'<button type="button" data-sk="end">Terminer</button></div>'+
+      (SN.showSug&&SN.sug?'<div class="qa-ex"><b lang="'+QL+'">'+esc(SN.sug.t)+'</b>'+(SN.sug.fr?'<br><span class="small">'+esc(SN.sug.fr)+'</span>':'')+'<div class="row"><button type="button" data-sk="use">Utiliser cette réplique</button></div></div>':'')+'<p class="small" style="margin:0">Tour '+(SN.turn+1)+' sur '+SN.T+'. Ctrl+Entrée pour envoyer.</p></div>'}
+    if(SN.ended&&(!spec||n>=L.length)){if(SN.bilan)h+='<div class="qa-ex"><b>Bilan</b><br>'+esc(SN.bilan)+'</div>';
+      if(SN.mots.length)h+='<p class="sk-lb" style="margin:0">Mots de la scène</p><div class="fct-m">'+SN.mots.map(m=>'<span><b lang="'+QL+'">'+esc(m[0])+'</b> '+esc(m[1])+'</span>').join('')+'</div><div class="row"><button type="button" data-sk="mots">Ajouter ces mots à mes listes</button></div>';
+      h+='<div class="row"><button type="button" class="prim" data-sk="new">Nouvelle saynète</button><button type="button" data-sk="play">'+(spec?'Jouer cette scène':'Regarder une autre scène')+'</button></div>'}}
+  if(SN.err)h+='<p class="small" style="margin:0">Pas de réponse : '+esc(SN.err)+'</p>'+(SN.raw?'<details class="small"><summary>Voir ce que l\'IA a renvoyé</summary><pre style="white-space:pre-wrap;margin:6px 0 0">'+esc(SN.raw)+'</pre></details>':'')+'<div class="row"><button type="button" data-sk="retry">Réessayer</button></div>';
+  el.innerHTML=h+'</div>';const i=$('skIn');if(i)i.value=keep||SN.keep||'';
+  if(L.length>SN.nShown){SN.nShown=L.length;const ls=el.querySelectorAll('.sk-l');if(ls.length&&ls[ls.length-1].scrollIntoView)ls[ls.length-1].scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function skLogRender(){const el=$('skLog'),h=S.skh||[];
+  el.innerHTML=h.length?'<div class="rbox qa-log"><h3>Mes saynètes <span class="small">('+h.length+')</span></h3>'+h.map(x=>'<details><summary>'+esc(x.titre)+' <span class="small">'+(x.mode==='act'?'jouée':'regardée')+' · '+esc(x.niv)+' · '+dmy(x.d)+'</span></summary><div class="sk-lines" style="margin-top:8px">'+
+    x.lines.map(l=>'<div><b>'+esc(l.p)+' :</b> '+esc(l.t)+(l.fr?' <span class="small">('+esc(l.fr)+')</span>':'')+(l.fix?' <span class="small">Correction : '+esc(l.fix)+'</span>':'')+'</div>').join('')+(x.bilan?'<p class="small">'+esc(x.bilan)+'</p>':'')+'</div></details>').join('')+
+    '<div class="row"><button type="button" data-sk="clr">Effacer l\'historique</button></div></div>':''}
+function skRender(){$('skKey').hidden=aiReady();if(!$('skForm').firstChild)$('skForm').innerHTML=skFormHTML();skSync();skSceneRender();skLogRender()}
+function skWords(){let d=S.decks.find(x=>x.id==='u-sk');if(!d){d={id:'u-sk',title:'Mots des saynètes',cards:[]};S.decks.push(d)}
+  SN.mots.forEach(m=>{if(!d.cards.some(c=>c.a===m[0]))d.cards.push({q:m[1],a:m[0]})});save();try{renderDecks();renderThemes()}catch(e){}}
+function skAll(){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();SN.lines.forEach(l=>speechSynthesis.speak(mkU(l.t)))}catch(e){}}
+function skAct(a,b){
+  if(a==='go')return skStart();
+  if(a==='rand'){skSet('sit',SKS[Math.floor(Math.random()*SKS.length)]);skSet('ton',['naturel','drole','tendu','absurde'][Math.floor(Math.random()*4)]);$('skSit').value=skC().sit;skSync();return skStart()}
+  if(a==='reset'){S.skc={};save();$('skForm').innerHTML=skFormHTML();skSync();return}
+  if(!SN&&a!=='clr')return;
+  if(a==='sp'){speak(SN.lines[+b.dataset.i].t,true);return}
+  if(a==='all')return skAll();
+  if(a==='next'){SN.shown=Math.min(SN.lines.length,SN.shown+1);skSceneRender();return}
+  if(a==='showall'){SN.shown=SN.lines.length;skSceneRender();return}
+  if(a==='send'){const v=($('skIn')||{}).value;if(v&&v.trim())skSend(v.trim());return}
+  if(a==='help'){SN.showSug=!SN.showSug;skSceneRender();return}
+  if(a==='use'){SN.keep=SN.sug?SN.sug.t:'';SN.showSug=false;skSceneRender();const i=$('skIn');if(i)i.focus();return}
+  if(a==='end')return skSend(null,true);
+  if(a==='mots'){skWords();b.disabled=true;b.textContent='Mots ajoutés à tes listes';return}
+  if(a==='retry'){if(!SN.scene)skRun();else{SN.err='';skSceneRender()}return}
+  if(a==='new'){SN=null;skSceneRender();$('skDet').open=true;scrollTo({top:0,behavior:'smooth'});return}
+  if(a==='play'){skSet('mode',SN.mode==='spec'?'act':'spec');skSync();return skStart()}
+  if(a==='clr'){S.skh=[];save();skLogRender()}}
+$('v-saynetes').addEventListener('click',e=>{
+  const t=e.target.closest('.sk-tg button');if(t){skSet(t.parentNode.dataset.k,t.dataset.v);skSync();return}
+  const sg=e.target.closest('#skSug button');if(sg){$('skSit').value=sg.dataset.s;skSet('sit',sg.dataset.s);return}
+  const b=e.target.closest('button[data-sk]');if(b)skAct(b.dataset.sk,b)});
+$('v-saynetes').addEventListener('input',e=>{const m={skSit:'sit',skPers:'pers',skMe:'me',skVoc:'voc',skGram:'gram'}[e.target.id];if(m){S.skc=S.skc||{};S.skc[m]=e.target.value;clearTimeout(skTm);skTm=setTimeout(save,500)}});
+$('v-saynetes').addEventListener('keydown',e=>{if(e.target.id==='skIn'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();const v=e.target.value.trim();if(v)skSend(v)}});
+$('skKeyBtn').onclick=()=>openSet(true,'ia');
 {const c=$('setFactLc');if(c)c.textContent='En '+(window.LEN?LEN.name:'allemand');
  const s=$('setFactL');if(s)s.addEventListener('click',e=>{if(!e.target.closest('button'))return;setTimeout(()=>{const h=$('hmFact'),b=$('factBox');if(h&&h.isConnected)factRender(h,0);if(b&&b.offsetParent)factRender(b,1)},0)})}
 BADGES.push(['','10 faits du jour lus',x=>Object.keys(S.facts||{}).length>=10],['','30 faits du jour lus',x=>Object.keys(S.facts||{}).length>=30]);
@@ -30259,7 +30604,7 @@ if(window.LEN){
   try{if(LEN.keys){$('keys').querySelectorAll('button:not([id])').forEach(b=>b.remove());$('skip').insertAdjacentHTML('beforebegin',LEN.keys.map(k=>'<button type="button" class="kx">'+k+'</button>').join(''))}}catch(e){}
 }
 
-const VIEWS=['accueil','vocabulaire','conversation','progression','jeux','examen','outils-ia','sauvegarde','duel','controle','co','gramex','imprimer','mesmots','culture','partage','profils','photo','terminaisons','irreguliers','modaux','declinaisons','prepositions','reponses-quiz','reponses-tableaux','ce','ee','seance','defi','memo','fauxamis','idiomes','journal','histoire','cblanc','erreurs','questions'];
+const VIEWS=['accueil','vocabulaire','conversation','progression','jeux','examen','outils-ia','sauvegarde','duel','controle','co','gramex','imprimer','mesmots','culture','partage','profils','photo','terminaisons','irreguliers','modaux','declinaisons','prepositions','reponses-quiz','reponses-tableaux','ce','ee','seance','defi','memo','fauxamis','idiomes','journal','histoire','cblanc','erreurs','questions','saynetes'];
 let rtDone=false;
 let curV=null;
 function showView(v){
@@ -30281,6 +30626,7 @@ function showView(v){
   if(v==='examen'&&!EX)exHome();
   if(v==='outils-ia')oiRender();
   if(v==='questions')qaRender();
+  if(v==='saynetes')skRender();
   if(v==='duel'&&!DU)duHome();
   if(v==='controle')renderCT();
   if(v==='mesmots')renderMM();
@@ -30318,7 +30664,7 @@ addEventListener('hashchange',()=>showView(location.hash.slice(1)));
 /* ---------- boot ---------- */
 setColor(S.color);setDir(S.dir);setMode(mode());$('len').value=String(S.len);$('art').checked=S.art;
 renderGT();renderDecks();renderThemes();start();updPill();
-showView(location.hash.slice(1));
+showView(location.hash.slice(1)||(S.start==='last'&&S.lastV?S.lastV:['vocabulaire','seance'].includes(S.start)?S.start:'accueil'));
 if(window.claude&&claude.use)claude.use('sample').then(s=>{sample=s}).catch(()=>{});
 }
 </script>
