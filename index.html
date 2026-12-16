@@ -624,6 +624,17 @@ html.max .nav button{transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
 .qa-tl .pt::before{content:"";position:absolute;top:-9px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--acc)}
 .qa-tl .pt b{display:block;font-size:13px;color:var(--mute)}
 .qa-pre{white-space:pre-wrap;margin:0;font:14px/1.4 ui-monospace,monospace}
+/* ===== v5.1 : frappe animée ===== */
+input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select{transition:border-color .22s,box-shadow .22s,background-color .22s}
+.sc-on{caret-color:transparent!important}
+#scar{position:fixed;left:0;top:0;width:2.5px;border-radius:2px;pointer-events:none;z-index:2147483000;opacity:0;transition:transform .12s cubic-bezier(.2,.8,.3,1),height .12s,opacity .15s}
+#scar.show{opacity:1}
+#scar.jump{transition:opacity .15s}
+#scar.blink{animation:scblink 1.1s ease-in-out infinite}
+@keyframes scblink{0%,45%{opacity:1}65%,85%{opacity:.1}}
+#scmir{position:absolute;left:-9999px;top:0;visibility:hidden;box-sizing:border-box;border-style:solid;overflow-wrap:break-word;pointer-events:none}
+.sc-l{position:fixed;z-index:2147482999;pointer-events:none;font:800 20px var(--ft,system-ui);color:var(--acc);text-shadow:0 1px 3px rgba(0,0,0,.35);animation:scfly .62s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes scfly{0%{opacity:0;transform:translate(0,4px) scale(.7)}20%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-42px) scale(1.5) rotate(var(--r))}}
 /* ===== v5.0 : nouveaux réglages ===== */
 html.r-sq .rbox,html.r-sq .card,html.r-sq .hm-c,html.r-sq .fct-m span,html.r-sq .setp section,html.r-sq .sk-b,html.r-sq .qa-ex{border-radius:3px!important}
 html.r-sq :is(button,input,textarea,select):not(.sws button):not(.phb){border-radius:3px!important}
@@ -887,6 +898,9 @@ html.lang-la [data-v="co"],html.lang-la #dicBox,html.lang-zh [data-v="co"],html.
     <p class="small">Après chaque réponse du quiz de vocabulaire, le mot est lu avec la voix de ton téléphone. Si ton téléphone n'a pas la voix de la langue étudiée, rien n'est lu.</p></section>
   <section data-t="sons"><h3>Vitesse de la voix</h3><div class="tabs" id="setRate"><button type="button" data-v="0.7">Lente</button><button type="button" data-v="0.9">Normale</button><button type="button" data-v="1.1">Rapide</button></div>
     <div class="row"><button type="button" id="setSay">Tester la voix</button></div></section>
+  <section data-t="app"><h3>Animation de frappe</h3><div class="tabs" id="setType"><button type="button" data-v="off">Aucune</button><button type="button" data-v="soft">Douce</button><button type="button" data-v="fx">Lettres qui volent</button></div>
+    <p class="small">Douce : le curseur glisse d'une lettre à l'autre et le champ s'illumine à chaque frappe. Lettres qui volent : en plus, chaque lettre tapée s'envole. Rien si les animations sont sur « Aucune ».</p>
+    <input type="text" id="setTypeTry" autocomplete="off" placeholder="Essaie ici" aria-label="Essayer l'animation de frappe"></section>
   <section data-t="app"><h3>Coins</h3><div class="tabs" id="setRad"><button type="button" data-v="sq">Carrés</button><button type="button" data-v="normal">Normaux</button><button type="button" data-v="rd">Très arrondis</button></div>
     <p class="small">La forme des cartes, des cadres et des boutons.</p></section>
   <section data-t="app"><h3>Densité</h3><div class="tabs" id="setDens"><button type="button" data-v="c">Compacte</button><button type="button" data-v="normal">Normale</button><button type="button" data-v="a">Aérée</button></div>
@@ -28193,7 +28207,7 @@ function applySettings(){
   ['seance','express','defi','erreurs','mot','fait'].forEach(k=>r.classList.toggle('hmh-'+k,(S.hmHide||[]).includes(k)));
   r.classList.toggle('r-sq',S.rad==='sq');r.classList.toggle('r-rd',S.rad==='rd');r.classList.toggle('dens-c',S.dens==='c');r.classList.toggle('dens-a',S.dens==='a');
   r.classList.toggle('noshd',S.shd==='off');r.classList.toggle('nopill',S.pill==='off');r.classList.toggle('nohello',S.hello==='off');r.classList.toggle('noring',S.ring==='off');
-  [['setRad',S.rad||'normal'],['setDens',S.dens||'normal'],['setShd',S.shd||'on'],['setPill',S.pill||'on'],['setAcc',S.acc||'tol'],['setOrd',S.ord||'rand'],['setRep',S.rep||'off'],['setTmr',String(S.tmr||'0')],['setStart',S.start||'accueil'],['setHello',S.hello||'on'],['setRing',S.ring||'on'],['setVol',String(S.vol||'1')],['setWave',S.wave||'sine'],['setPitch',String(S.pitch||'1')],['setSayq',S.sayq||'off'],['setAiTone',S.aiTone||'neutre'],['setAiLen',S.aiLen||'normal']].forEach(([i,v])=>pressed(i,v));
+  [['setType',S.typeFx||'soft'],['setRad',S.rad||'normal'],['setDens',S.dens||'normal'],['setShd',S.shd||'on'],['setPill',S.pill||'on'],['setAcc',S.acc||'tol'],['setOrd',S.ord||'rand'],['setRep',S.rep||'off'],['setTmr',String(S.tmr||'0')],['setStart',S.start||'accueil'],['setHello',S.hello||'on'],['setRing',S.ring||'on'],['setVol',String(S.vol||'1')],['setWave',S.wave||'sine'],['setPitch',String(S.pitch||'1')],['setSayq',S.sayq||'off'],['setAiTone',S.aiTone||'neutre'],['setAiLen',S.aiLen||'normal']].forEach(([i,v])=>pressed(i,v));
   [['setWide',S.wide||'normal'],['setLh',S.lh||'normal'],['setHc',S.hc||'0'],['setTypo',S.typo||'normal'],['setHints',S.hints||'on'],['setAdv',String(S.adv||'0')],['setGoal',String(S.goal||20)],['setConf',S.conf||'on'],['setSnd',S.snd||'off'],['setVoice',S.voice||'off'],['setRate',String(S.rate||'0.9')]].forEach(([i,v])=>pressed(i,v));
   [...$('setHm').children].forEach(b=>b.setAttribute('aria-pressed',String(!(S.hmHide||[]).includes(b.dataset.h))));
   loadFont(f);r.style.setProperty('--fb','"'+f.b+'",system-ui,sans-serif');r.style.setProperty('--ft','"'+f.t+'",system-ui,sans-serif');r.style.setProperty('--fs',f.fs||'100%');
@@ -28211,7 +28225,7 @@ $('setFont').innerHTML=FONTS.map(f=>'<button type="button" data-f="'+f.id+'" sty
 /* other fonts are only downloaded when the settings panel is opened (to preview them) */
 $('setFont').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.font=b.dataset.f;applySettings();save()});
 setInterval(()=>{if(S.theme==='night')applySettings()},600000);
-[['setTheme','theme'],['setBg','bg'],['setAnim','anim'],['setBig','big'],['setStyle','style'],['setBlur','blur'],['setAuto','autoNext'],['setFactL','factL'],['setWide','wide'],['setLh','lh'],['setHc','hc'],['setTypo','typo'],['setHints','hints'],['setAdv','adv'],['setConf','conf'],['setSnd','snd'],['setVoice','voice'],['setRate','rate'],['setRad','rad'],['setDens','dens'],['setShd','shd'],['setPill','pill'],['setAcc','acc'],['setOrd','ord'],['setRep','rep'],['setTmr','tmr'],['setStart','start'],['setHello','hello'],['setRing','ring'],['setVol','vol'],['setWave','wave'],['setPitch','pitch'],['setSayq','sayq'],['setAiTone','aiTone'],['setAiLen','aiLen']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+[['setTheme','theme'],['setBg','bg'],['setAnim','anim'],['setBig','big'],['setStyle','style'],['setBlur','blur'],['setAuto','autoNext'],['setFactL','factL'],['setWide','wide'],['setLh','lh'],['setHc','hc'],['setTypo','typo'],['setHints','hints'],['setAdv','adv'],['setConf','conf'],['setSnd','snd'],['setVoice','voice'],['setRate','rate'],['setRad','rad'],['setDens','dens'],['setShd','shd'],['setPill','pill'],['setAcc','acc'],['setOrd','ord'],['setRep','rep'],['setTmr','tmr'],['setStart','start'],['setHello','hello'],['setRing','ring'],['setVol','vol'],['setWave','wave'],['setPitch','pitch'],['setSayq','sayq'],['setAiTone','aiTone'],['setAiLen','aiLen'],['setType','typeFx']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   S[k]=b.dataset.v;applySettings();if(k==='bg')setColor(S.color);save()}));
 
 $('setVeil').addEventListener('input',e=>{S.veil=+e.target.value;applySettings()});$('setVeil').addEventListener('change',save);
@@ -28219,7 +28233,7 @@ $('setPh').innerHTML=[['auto','Selon la couleur'],['day','Une par jour'],['slide
   PHOTOS.map(([id,n])=>'<button type="button" class="phb" data-p="'+id+'" title="'+n+'"><img src="bg-'+id+'.jpg" alt="" loading="lazy"><span>'+n+'</span></button>').join('');
 $('setPh').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;S.photo=b.dataset.p;S.bg='photo';applySettings();setColor(S.color);save()});
 {const pc=PHOTOS.filter(p=>p[2]);$('phCred').textContent=pc.length?'Photos de fond (Unsplash) : '+pc.map(p=>p[1]+' par '+p[2]).join(', ')+'. Les 9 premières couleurs ont aussi leur photo.':'Photos de fond : Unsplash. Une photo par couleur.'}
-$('setReset').onclick=()=>{['theme','bg','font','zoom','anim','big','style','veil','blur','photo','autoNext','factL','wide','lh','hc','typo','hints','adv','conf','hmHide','snd','voice','rate','rad','dens','shd','pill','acc','ord','rep','tmr','start','hello','ring','vol','wave','vname','pitch','sayq','aiTone','aiLen'].forEach(k=>delete S[k]);voicesFill();applySettings();setColor('or');save()};
+$('setReset').onclick=()=>{['theme','bg','font','zoom','anim','big','style','veil','blur','photo','autoNext','factL','wide','lh','hc','typo','hints','adv','conf','hmHide','snd','voice','rate','rad','dens','shd','pill','acc','ord','rep','tmr','start','hello','ring','vol','wave','vname','pitch','sayq','aiTone','aiLen','typeFx'].forEach(k=>delete S[k]);voicesFill();applySettings();setColor('or');save()};
 let setLast=null;
 /* onglets des réglages (à gauche) */
 function setTabGo(t,focus){const p=$('settings');window.__setTab=t;
@@ -30660,6 +30674,48 @@ $('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   showView(v);try{if(location.hash!=='#'+v)location.hash=v}catch(err){}});
 addEventListener('click',e=>{if(!e.target.closest('#nav'))openSub(null)});
 addEventListener('hashchange',()=>showView(location.hash.slice(1)));
+
+/* ---------- v5.1 : frappe animée (curseur qui glisse, halo, lettres) ---------- */
+{
+const TXT='textarea,input[type=text],input[type=search],input:not([type])';
+const cr=document.createElement('div');cr.id='scar';cr.setAttribute('aria-hidden','true');
+const mir=document.createElement('div');mir.id='scmir';mir.setAttribute('aria-hidden','true');
+document.body.append(cr,mir);
+const PROPS=['fontFamily','fontSize','fontWeight','fontStyle','letterSpacing','wordSpacing','textTransform','textIndent','lineHeight','paddingTop','paddingRight','paddingBottom','paddingLeft','borderTopWidth','borderRightWidth','borderBottomWidth','borderLeftWidth','textAlign','tabSize'];
+let el=null,raf=0,sigT='',sigB='',at=null,idle=0;
+const mode=()=>rmo()?'off':(S.typeFx||'soft');
+/* position du curseur, mesurée avec une copie invisible du champ */
+function where(){const cs=getComputedStyle(el),ta=el.tagName==='TEXTAREA',r=el.getBoundingClientRect(),bl=parseFloat(cs.borderLeftWidth)||0,br=parseFloat(cs.borderRightWidth)||0,bt=parseFloat(cs.borderTopWidth)||0;
+  PROPS.forEach(p=>mir.style[p]=cs[p]);mir.style.width=(el.clientWidth+bl+br)+'px';mir.style.whiteSpace=ta?'pre-wrap':'pre';
+  const n=el.selectionEnd,m=document.createElement('span');mir.textContent=el.value.slice(0,n);m.textContent=el.value.slice(n)||'.';mir.appendChild(m);
+  const fs=parseFloat(cs.fontSize)||16,h=Math.round(fs*1.25),lh=parseFloat(cs.lineHeight)||h,first=m.getClientRects()[0],mr=mir.getBoundingClientRect();
+  const x=r.left+(first?first.left-mr.left:bl+m.offsetLeft)-el.scrollLeft,
+    y=ta?r.top+(first?first.top-mr.top:bt+m.offsetTop)+((first?first.height:lh)-h)/2-el.scrollTop:r.top+(r.height-h)/2;
+  return{x,y,h,color:cs.color,in:x>=r.left-1&&x<=r.right-br+1&&y>=r.top-2&&y+h<=r.bottom+2}}
+function hide(){cr.classList.remove('show','blink')}
+function upd(){if(!el)return false;
+  if(document.activeElement!==el||!el.isConnected||mode()==='off'){stop();return false}
+  const r=el.getBoundingClientRect(),t=el.value+'\u0001'+el.selectionStart+'\u0001'+el.selectionEnd,b=[r.left,r.top,r.width,r.height,el.scrollLeft,el.scrollTop].map(Math.round).join();
+  if(t!==sigT||b!==sigB){const typed=t!==sigT&&b===sigB;sigT=t;sigB=b;at=where();
+    if(el.selectionStart!==el.selectionEnd||!at.in||!r.width){hide();el.classList.toggle('sc-on',el.selectionStart!==el.selectionEnd)}
+    else{el.classList.add('sc-on');cr.classList.toggle('jump',!typed);cr.style.transform='translate('+at.x.toFixed(1)+'px,'+at.y.toFixed(1)+'px)';cr.style.height=at.h+'px';cr.style.background=at.color;cr.classList.add('show');
+      cr.classList.remove('blink');clearTimeout(idle);idle=setTimeout(()=>{if(el)cr.classList.add('blink')},500)}}
+  return true}
+function tick(){raf=0;if(upd())raf=requestAnimationFrame(tick)}
+function start(t){stop();if(mode()==='off'||t.disabled||t.readOnly)return;el=t;sigT=sigB='';tick()}
+function stop(){cancelAnimationFrame(raf);raf=0;clearTimeout(idle);hide();if(el)el.classList.remove('sc-on');el=null}
+document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches(TXT))start(e.target)});
+document.addEventListener('focusout',e=>{if(e.target===el)stop()});
+document.addEventListener('selectionchange',upd);['keyup','pointerup'].forEach(n=>document.addEventListener(n,upd,true));
+addEventListener('scroll',upd,true);addEventListener('resize',upd);
+document.addEventListener('input',e=>{const t=e.target;if(!t.matches||!t.matches(TXT)||mode()==='off')return;if(t!==el)start(t);else upd();
+  try{const acc=getComputedStyle(t).getPropertyValue('--acc').trim()||'#888';
+    t.animate([{boxShadow:'0 0 0 0 color-mix(in srgb,'+acc+' 70%,transparent)'},{boxShadow:'0 0 0 8px transparent'}],{duration:320,easing:'ease-out'})}catch(x){}
+  if(mode()==='fx'&&el&&e.data&&/^insert/.test(e.inputType||'')&&document.querySelectorAll('.sc-l').length<24){
+    const p=where(),ch=Array.from(e.data).pop();if(p.in&&ch.trim()){const s=document.createElement('span');s.className='sc-l';s.setAttribute('aria-hidden','true');s.textContent=ch;
+      s.style.left=(p.x-6)+'px';s.style.top=(p.y-4)+'px';s.style.setProperty('--r',(Math.random()*40-20).toFixed(0)+'deg');s.style.setProperty('--dx',(Math.random()*24-12).toFixed(0)+'px');
+      document.body.appendChild(s);setTimeout(()=>s.remove(),650)}}},true);
+}
 
 /* ---------- boot ---------- */
 setColor(S.color);setDir(S.dir);setMode(mode());$('len').value=String(S.len);$('art').checked=S.art;
